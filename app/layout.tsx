@@ -22,6 +22,8 @@ import {
   type MarcaResolvida,
 } from "@/lib/branding/resolve";
 import { env } from "@/lib/env";
+import { traduzir } from "@/lib/i18n/dicionario";
+import { idiomaDoVisitante } from "@/lib/i18n/idiomaAnonimo";
 import { logger } from "@/lib/logger";
 import { ThemeProvider } from "@/lib/theme";
 import { Providers } from "./providers";
@@ -98,16 +100,20 @@ async function marcaResolvida(): Promise<{
 export async function generateMetadata(): Promise<Metadata> {
   const { linha, marca } = await marcaResolvida();
   const { name } = marca;
+  // É o que o buscador e a prévia do link mostram: segue o idioma de quem abre.
+  const idioma = await idiomaDoVisitante(null);
+  const t = (texto: string) => traduzir(texto, idioma);
   return {
     title: {
-      default: `${name} — atendimento e vendas por WhatsApp com agentes de IA`,
+      default: `${name} — ${t("atendimento e vendas por WhatsApp com agentes de IA")}`,
       template: `%s · ${name}`,
     },
-    description:
-      "Centralize o atendimento por WhatsApp num funil só. Agentes de IA resolvem o que dá pra resolver e passam para o time humano o que importa — com tudo registrado. Multi-tenant, LGPD-nativo, feito para operações brasileiras.",
+    description: t(
+      "Centralize o atendimento por WhatsApp num funil só. Agentes de IA resolvem o que dá para resolver e passam para o time humano o que importa — com tudo registrado.",
+    ),
     applicationName: name,
     authors: [{ name }],
-    keywords: ["CRM", "atendimento", "WhatsApp", "IA conversacional", "LGPD", "multi-tenant"],
+    keywords: ["CRM", "WhatsApp"],
     robots: { index: false, follow: false },
     // Sem esta linha o navegador pede `/favicon.ico`, que não existe: medido em
     // produção, o 404 é a `app/not-found.tsx` INTEIRA (19.435 bytes de HTML)

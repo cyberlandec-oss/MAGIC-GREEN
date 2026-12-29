@@ -58,14 +58,14 @@ export default async function HomePage() {
         </div>
 
         <p className="leading-relaxed">
-          {t("O")} {marca.nome}{" "}
+          {marca.nome}{" "}
           {t(
             "reúne em um só lugar as conversas com os clientes, o funil de vendas, a agenda de atendimentos e agentes de inteligência artificial que respondem, qualificam o interesse e passam a conversa para uma pessoa quando é preciso.",
           )}
         </p>
 
         <p className="leading-relaxed">
-          {t("Quando a empresa conecta o Google Agenda, o")} {marca.nome}{" "}
+          {t("Quando a empresa conecta o Google Agenda,")} {marca.nome}{" "}
           {t(
             "mostra a ocupação da agenda e cria, altera e cancela os agendamentos pedidos pela própria pessoa. Quando conecta o Google Ads, devolve ao anúncio as vendas que ele trouxe. O uso dos dados do Google está descrito na",
           )}{" "}

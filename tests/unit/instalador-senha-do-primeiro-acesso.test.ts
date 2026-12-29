@@ -29,7 +29,7 @@ function bash(script: string, variaveis: Record<string, string> = {}) {
   return resultado.stdout;
 }
 
-function banner(sameServer: boolean) {
+function banner(sameServer: boolean, extra: Record<string, string> = {}) {
   // Executa o banner real, isolado das operações de instalação e de rede.
   return bash(
     `set -euo pipefail
@@ -41,6 +41,8 @@ function banner(sameServer: boolean) {
     pendencia_da_ia() { :; }
     dc_files() { printf '%s' '-f docker-compose.prod.yml'; }
     ${trecho(comum, "MARCA_ESTRELA_NOME=", "\n}\n")}
+    ${trecho(comum, "comunidade_para_quem_travou() {", "\n}\n")}
+    ${trecho(comum, "comunidade_no_fim() {", "\n}\n")}
     ${trecho(install, "telemetria_no_banner() {", "\nDONE\n")}`,
     {
       DOMAIN: "crm.exemplo.com",
@@ -50,6 +52,7 @@ function banner(sameServer: boolean) {
       OWNER_PASSWORD: senhaDeTeste,
       SENTRY_DSN: "off",
       ...(sameServer ? { SINGLE_SERVER: "1" } : {}),
+      ...extra,
     },
   );
 }
@@ -87,15 +90,26 @@ describe("senha na conclusão da instalação", () => {
 });
 
 describe("estrela na conclusão da instalação", () => {
-  it("pede a estrela uma vez, com o link de docs/obrigado.md", () => {
-    const saida = banner(false);
+  it("por padrão não pede: o repositório é o do projeto de origem", () => {
+    expect(banner(false)).not.toContain("☆ Star");
+  });
+
+  it("ligada, pede uma vez, com o link de docs/obrigado.md", () => {
+    const saida = banner(false, { PEDIR_ESTRELA: "1" });
     expect(saida).toContain("☆ Star");
     expect(saida.match(/docs\/obrigado\.md/g)).toHaveLength(1);
   });
 });
 
 describe("comunidade no fim da instalação", () => {
-  it("o fim feliz mostra a gratuita primeiro e a paga depois, dita como paga", () => {
+  it("sem URL configurada (o padrão), nenhuma comunidade é oferecida", () => {
+    const saida = banner(false, { COMUNIDADE_GRATUITA_URL: "", COMUNIDADE_PAGA_URL: "" });
+    expect(saida).toContain("Instalação concluída!");
+    expect(saida).not.toMatch(/comunidade/i);
+    for (const fonte of [install, comecar, comum]) expect(fonte).not.toContain("automatiklabs");
+  });
+
+  it("com URL, o fim feliz mostra a gratuita primeiro e a paga depois, dita como paga", () => {
     const saida = banner(false);
     const gratuita = saida.indexOf("https://gratuita.exemplo.com");
     const paga = saida.indexOf("https://paga.exemplo.com");
@@ -108,10 +122,9 @@ describe("comunidade no fim da instalação", () => {
     const travados = [
       trecho(install, "cat <<SEM_CADEADO", "\nSEM_CADEADO\n"),
       trecho(install, "cat <<INCOMPLETO", "\nINCOMPLETO\n"),
-      trecho(comecar, "cat <<FIM\n  ─── Quando travar", "\nFIM\n"),
     ];
-    for (const bloco of travados) {
-      expect(bloco).toContain("${COMUNIDADE_GRATUITA_URL}");
+    for (const bloco of travados) expect(bloco).toContain("$(comunidade_para_quem_travou)");
+    for (const bloco of [...travados, trecho(comum, "comunidade_para_quem_travou() {", "\n}\n"), comecar]) {
       expect(bloco).not.toContain("COMUNIDADE_PAGA_URL");
     }
   });

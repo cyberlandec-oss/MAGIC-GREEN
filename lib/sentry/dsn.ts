@@ -7,10 +7,10 @@
  *
  *   SENTRY_DSN=  (vazio)     → DESLIGADA (mesmo que a chave não exista)
  *   SENTRY_DSN=off           → desligada, escrito com todas as letras
- *   SENTRY_DSN=comunidade    → Sentry do projeto, só erro (opt-in do install.sh)
+ *   SENTRY_DSN=comunidade    → desligada (era o Sentry do projeto de origem)
  *   SENTRY_DSN=<seu-dsn>     → manda os erros pro SEU Sentry
  *
- * O token `comunidade` existe porque a chave do DSN do projeto não é publicada
+ * No projeto de origem, o token `comunidade` existe porque a chave do DSN do projeto não é publicada
  * no `.env` de quem instala: o instalador precisa registrar, em nome do que a
  * pessoa consentiu, uma escolha que não é um DSN. Sem ele o `install.sh`
  * gravaria vazio — que aqui significa DESLIGADO — e o "sim" do consentimento
@@ -36,10 +36,10 @@ export const DSN_DA_COMUNIDADE = "comunidade";
 export function resolveSentryDsn(value: string | undefined | null): string | undefined {
   const v = (value ?? "").trim();
   const emMinusculas = v.toLowerCase();
-  // Token de consentimento: só ele chega ao DSN do projeto. Um DSN literal
-  // (alguém apontando para o Sentry da comunidade à mão) continua valendo, mas
-  // então é escolha escrita, não default.
-  if (emMinusculas === DSN_DA_COMUNIDADE) return DEFAULT_SENTRY_DSN;
+  // No Magic Green o token vale DESLIGADO: ele apontava para o Sentry do projeto
+  // de origem, e erro de cliente deste produto não sai para terceiro. Um `.env`
+  // que o traga (a conversão do `update.sh` ainda o escreve) não manda nada.
+  if (emMinusculas === DSN_DA_COMUNIDADE) return undefined;
   if (emMinusculas === "off" || emMinusculas === "false" || emMinusculas === "0") return undefined;
   // Vazio = desligado. É a linha que impede a telemetria silenciosa.
   return v.length > 0 ? v : undefined;

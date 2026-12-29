@@ -988,7 +988,7 @@ export const DICIONARIO: Traducoes = {
   "Atendimento e vendas pelo WhatsApp, com agentes de inteligência artificial.": { es: "Atención y ventas por WhatsApp, con agentes de inteligencia artificial." },
   "Atendimento e vendas pelo WhatsApp, também no celular.": { es: "Atención y ventas por WhatsApp, también en el celular." },
   "reúne em um só lugar as conversas com os clientes, o funil de vendas, a agenda de atendimentos e agentes de inteligência artificial que respondem, qualificam o interesse e passam a conversa para uma pessoa quando é preciso.": { es: "reúne en un solo lugar las conversaciones con los clientes, el embudo de ventas, la agenda de atención y agentes de inteligencia artificial que responden, califican el interés y pasan la conversación a una persona cuando hace falta." },
-  "Quando a empresa conecta o Google Agenda, o": { es: "Cuando la empresa conecta Google Calendar, el" },
+  "Quando a empresa conecta o Google Agenda,": { es: "Cuando la empresa conecta Google Calendar," },
   "mostra a ocupação da agenda e cria, altera e cancela os agendamentos pedidos pela própria pessoa. Quando conecta o Google Ads, devolve ao anúncio as vendas que ele trouxe. O uso dos dados do Google está descrito na": { es: "muestra la ocupación de la agenda y crea, modifica y cancela las citas pedidas por la propia persona. Cuando conecta Google Ads, devuelve al anuncio las ventas que trajo. El uso de los datos de Google está descrito en la" },
   "9. Dados do Google (Agenda, Meet e Google Ads)": { es: "9. Datos de Google (Agenda, Meet y Google Ads)" },
   "Quando uma pessoa autorizada da organização conecta uma conta Google a este sistema, os dados recebidos do Google são usados somente para a função que ela pediu:": { es: "Cuando una persona autorizada de la organización conecta una cuenta de Google a este sistema, los datos recibidos de Google se usan únicamente para la función que pidió:" },
@@ -12896,6 +12896,8 @@ export const DICIONARIO: Traducoes = {
   "As regras de uso desta instalação do": { es: "Las reglas de uso de esta instalación de" },
   "1. Quem é quem": { es: "1. Quién es quién" },
   "O": { es: "El" },
+  "atendimento e vendas por WhatsApp com agentes de IA": { es: "atención y ventas por WhatsApp con agentes de IA" },
+  "Centralize o atendimento por WhatsApp num funil só. Agentes de IA resolvem o que dá para resolver e passam para o time humano o que importa — com tudo registrado.": { es: "Reúne la atención por WhatsApp en un solo embudo. Los agentes de IA resuelven lo que se puede resolver y pasan al equipo humano lo que importa, con todo registrado." },
   "é um software instalado e operado por": {
     es: "es un software instalado y operado por",
   },

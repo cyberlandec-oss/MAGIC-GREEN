@@ -235,17 +235,16 @@ describe("o ambiente da suíte desliga a telemetria", () => {
 
   it("e `off` de fato desliga — a guarda acima não vale nada se o valor não desligasse", () => {
     expect(resolveSentryDsn("off")).toBeUndefined();
-    // Controle do contrato novo (#4936): o VAZIO também desliga. Quem quer o
-    // Sentry do projeto pede por nome (`comunidade`, o token do install.sh); o
+    // Controle do contrato novo (#4936): o VAZIO também desliga: o
     // silêncio do `.env` deixou de ser consentimento.
     expect(resolveSentryDsn("")).toBeUndefined();
     expect(resolveSentryDsn("   ")).toBeUndefined();
-    expect(isCommunityDsn(resolveSentryDsn("comunidade"))).toBe(true);
+    expect(resolveSentryDsn("comunidade")).toBeUndefined();
   });
 
-  it("o token do aceite é o único caminho para o DSN do projeto — e o DSN próprio passa intacto", () => {
+  it("o token `comunidade` não manda nada ao projeto de origem — e o DSN próprio passa intacto", () => {
     // `COMUNIDADE` em maiúsculas cai no mesmo token, como o `off` já caía.
-    expect(isCommunityDsn(resolveSentryDsn("Comunidade"))).toBe(true);
+    expect(resolveSentryDsn("Comunidade")).toBeUndefined();
     // DSN literal continua valendo (escolha escrita, não default) e não é
     // confundido com o da comunidade — é o que decide amostragem e integrações.
     const proprio = "https://abc123@o0.ingest.sentry.io/42";

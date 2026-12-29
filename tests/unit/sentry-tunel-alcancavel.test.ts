@@ -23,7 +23,8 @@ import {
 // O proxy lê `env.SENTRY_DSN` no import: a instalação do teste aceitou o Sentry
 // da comunidade, que é o que o `install.sh` grava no "sim".
 vi.hoisted(() => {
-  process.env.SENTRY_DSN = "comunidade";
+  // Por extenso: o token `comunidade` está desligado neste produto.
+  process.env.SENTRY_DSN = "https://58fabf8ad54504863d404a3647ef3714@o4509908078559232.ingest.us.sentry.io/4509908083212288";
 });
 
 vi.mock("@supabase/ssr", () => ({
@@ -84,7 +85,7 @@ describe("túnel do Sentry alcançável sem sessão (#5091)", () => {
 });
 
 describe("guarda do túnel: só o projeto desta instalação, com teto", () => {
-  const recusa = (req: NextRequest, dsn: string | undefined = "comunidade") =>
+  const recusa = (req: NextRequest, dsn: string | undefined = DEFAULT_SENTRY_DSN) =>
     recusaDoTunelDoSentry(req, dsn);
 
   it("a query do teste é a que o SDK monta do DSN da comunidade", () => {

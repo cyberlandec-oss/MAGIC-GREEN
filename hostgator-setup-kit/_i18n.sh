@@ -509,7 +509,7 @@ identifica su red y pon TRAEFIK_NETWORK=<nombre> en el .env antes de volver a in
 
   # ── install.sh: telemetria_no_banner() ───────────────────────────────────
   ["  Telemetria: DESLIGADA — nenhum relatório de erro sai desta instalação."]="  Telemetría: DESACTIVADA — ningún reporte de error sale de esta instalación."
-  ["  Para ligar, ponha SENTRY_DSN=comunidade (ou o seu DSN) no .env e rode: {1}"]="  Para activarla, pon SENTRY_DSN=comunidade (o tu DSN) en el .env y ejecuta: {1}"
+  ["  Para ligar, ponha o DSN do seu Sentry em SENTRY_DSN no .env e rode: {1}"]="  Para activarla, pon el DSN de tu Sentry en SENTRY_DSN en el .env y ejecuta: {1}"
   ["  Telemetria: LIGADA — só relatórios de erro anonimizados vão ao Sentry do"]="  Telemetría: ACTIVADA — solo reportes de error anonimizados van al Sentry del"
   ["  projeto. Para desligar, ponha SENTRY_DSN='off' no .env e rode: {1}"]="  proyecto. Para desactivarla, pon SENTRY_DSN='off' en el .env y ejecuta: {1}"
 
@@ -1019,7 +1019,7 @@ identifique a rede dele e ponha TRAEFIK_NETWORK=<nome> no .env antes de tentar d
   ["Quando der 307, rode de novo o mesmo comando de instalação: ele confere"]="Коли буде 307, запустіть ту саму команду встановлення ще раз: вона перевірить,"
   ["o que falta e termina, sem apagar nada."]="чого бракує, і завершить роботу, нічого не видаляючи."
   ["  Telemetria: DESLIGADA — nenhum relatório de erro sai desta instalação."]="  Телеметрія: ВИМКНЕНО — жоден звіт про помилку не залишає цю інсталяцію."
-  ["  Para ligar, ponha SENTRY_DSN=comunidade (ou o seu DSN) no .env e rode: {1}"]="  Щоб увімкнути, додайте SENTRY_DSN=comunidade (або свій DSN) в .env і виконайте: {1}"
+  ["  Para ligar, ponha o DSN do seu Sentry em SENTRY_DSN no .env e rode: {1}"]="  Щоб увімкнути, вкажіть DSN свого Sentry в SENTRY_DSN у .env і виконайте: {1}"
   ["  Telemetria: LIGADA — só relatórios de erro anonimizados vão ao Sentry do"]="  Телеметрія: УВІМКНЕНО — у Sentry проєкту надходять лише знеособлені звіти"
   ["  projeto. Para desligar, ponha SENTRY_DSN='off' no .env e rode: {1}"]="  про помилки. Щоб вимкнути, додайте SENTRY_DSN='off' в .env і виконайте: {1}"
   ["Instalação concluída!"]="Встановлення завершено!"

@@ -37,7 +37,7 @@ export default async function TermsPage() {
       <section className="space-y-2">
         <h2 className="text-base font-semibold">{t("1. Quem é quem")}</h2>
         <p>
-          {t("O")} {op.sistema} {t("é um software instalado e operado por")}{" "}
+          {op.sistema} {t("é um software instalado e operado por")}{" "}
           <strong>{operador}</strong>
           {op.cnpj ? ` (CNPJ ${op.cnpj})` : ""}, {t("daqui em diante")}{" "}
           <strong>{t("o operador")}</strong>.{" "}
@@ -55,7 +55,7 @@ export default async function TermsPage() {
       <section className="space-y-2">
         <h2 className="text-base font-semibold">{t("2. O que o sistema faz")}</h2>
         <p>
-          {t("O")} {op.sistema}{" "}
+          {op.sistema}{" "}
           {t(
             "organiza atendimento e vendas: recebe e envia mensagens pelos canais que o operador conectar, registra contatos e negócios, e permite que agentes de inteligência artificial atendam junto com pessoas, sob as regras que o operador configurar.",
           )}

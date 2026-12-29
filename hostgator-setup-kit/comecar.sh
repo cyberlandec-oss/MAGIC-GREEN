@@ -17,7 +17,8 @@ REPO_URL="${REPO_URL:-https://github.com/melgarafael/DeskcommCRM.git}"
 # Link de parceria com a HostGator. Mesma URL e mesmo rótulo do README: uma
 # promessa só, num lugar só — duas redações da mesma oferta viram duas ofertas.
 VPS_URL="https://www.hostgator.com.br/52708-141-3-52.html"
-COMUNIDADE_GRATUITA_URL="https://deskcomm.automatiklabs.com.br"
+# Vazia no Magic Green: a comunidade era a do projeto de origem (ver install.sh).
+COMUNIDADE_GRATUITA_URL="${COMUNIDADE_GRATUITA_URL:-}"
 
 # ── Aparência ───────────────────────────────────────────────────────────────
 # Gêmeas das do install.sh (que por sua vez é standalone porque roda antes do
@@ -241,7 +242,7 @@ SSH
   esac
 done
 
-cat <<FIM
+if [ -n "$COMUNIDADE_GRATUITA_URL" ]; then cat <<FIM
   ─── Quando travar ────────────────────────────────────────
 
   Tem gente rodando exatamente este CRM na comunidade gratuita, e dá pra
@@ -250,3 +251,4 @@ cat <<FIM
        ${COMUNIDADE_GRATUITA_URL}
 
 FIM
+fi

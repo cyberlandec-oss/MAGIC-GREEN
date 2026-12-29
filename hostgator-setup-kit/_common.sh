@@ -878,6 +878,22 @@ AVISO
   esac
 }
 
+# As duas portas de comunidade do instalador. Sem URL configurada (o padrão do
+# Magic Green), não saem: nenhum cliente é mandado à comunidade de outro.
+comunidade_para_quem_travou() {
+  [ -n "${COMUNIDADE_GRATUITA_URL:-}" ] || return 0
+  printf '\n  %s\n\n       %s\n' \
+    "$(t "Travou? Leve o log para a comunidade — tem gente que já passou por isso:")" "$COMUNIDADE_GRATUITA_URL"
+}
+comunidade_no_fim() {
+  [ -n "${COMUNIDADE_GRATUITA_URL:-}" ] || return 0
+  printf '\n%s\n\n  %s\n\n       %s\n' \
+    "$(c_grn "  ─── $(t "A comunidade") ──────────────────────────────────────")" \
+    "$(t "É gratuita: dúvidas, o que outras pessoas montaram e quem roda este CRM:")" "$COMUNIDADE_GRATUITA_URL"
+  [ -n "${COMUNIDADE_PAGA_URL:-}" ] || return 0
+  printf '\n  %s\n' "$(t "Comunidade paga do criador do projeto: {1}" "$COMUNIDADE_PAGA_URL")"
+}
+
 # ── O pedido da estrela, UMA vez por instalação ─────────────────────────────
 # Quem instala por `curl | bash` ou `git clone` nunca passa pela página do
 # repositório, onde fica o botão. Sai no fim do install.sh e, para quem instalou

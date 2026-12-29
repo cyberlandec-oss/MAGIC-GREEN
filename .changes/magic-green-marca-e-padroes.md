@@ -12,3 +12,7 @@ marca propia, nada cambia en ella.
 
 La página pública "Licencias" reproduce el aviso de licencia del proyecto de
 código abierto en el que se basa el producto.
+
+El instalador ya no pide estrellas ni ofrece las comunidades del proyecto de origen.
+Tampoco pregunta por la telemetría: ningún reporte de error sale hacia el proyecto de
+origen, ni siquiera con `SENTRY_DSN=comunidade`. Para recibirlos, usa tu propio Sentry.

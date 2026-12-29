@@ -23,8 +23,10 @@ REPO_URL="${REPO_URL:-https://github.com/melgarafael/DeskcommCRM.git}"
 # recebe SEMPRE a gratuita (ajuda, não página de vendas); a paga só aparece, dita
 # como paga, no fim feliz. O comecar.sh tem a gêmea da gratuita. Link repetido
 # à mão vira link divergente na primeira troca.
-COMUNIDADE_GRATUITA_URL="https://deskcomm.automatiklabs.com.br"
-COMUNIDADE_PAGA_URL="https://lp-comunidade.automatiklabs.com.br"
+# Vazias no Magic Green: as comunidades eram do projeto de origem, e quem instala
+# aqui é cliente deste produto. Preenchida, a linha volta a aparecer.
+COMUNIDADE_GRATUITA_URL="${COMUNIDADE_GRATUITA_URL:-}"
+COMUNIDADE_PAGA_URL="${COMUNIDADE_PAGA_URL:-}"
 REPO_DIR="${REPO_DIR:-deskcommcrm}"
 COMPOSE="docker-compose.prod.yml"
 COMPOSE_TRAEFIK="docker-compose.traefik.yml"
@@ -1685,8 +1687,9 @@ garantir_rede_do_proxy
 # com dados de clientes dele, o consentimento vem antes.
 # Quem já tem valor no .env manda: a pergunta não sobrescreve escolha anterior.
 if [ -z "${SENTRY_DSN+x}" ]; then
-  if [ "$NONINTERACTIVE" = 1 ]; then
+  if [ "$NONINTERACTIVE" = 1 ] || [ "${PERGUNTAR_TELEMETRIA:-0}" != 1 ]; then
     # Automação não consente por ninguém. Sem valor explícito, fica desligado.
+    # E o Magic Green não pergunta: o destino seria o Sentry do projeto de origem.
     SENTRY_DSN="off"
   else
     step "$(t "Telemetria de erros (opcional)")"
@@ -1999,12 +2002,8 @@ esac
   printf '# rota responde 404. Para ligar: openssl rand -hex 32, cole aqui e entregue\n'
   printf '# só ao sistema que vai criar empresas (depois: docker compose up -d app).\n'
   envq TENANT_PROVISIONING_SECRET "${TENANT_PROVISIONING_SECRET:-}"
-  printf '# Telemetria de erros (você escolheu isto durante a instalação).\n'
+  printf '# Telemetria de erros.\n'
   printf '#   "off"        = não envia nada.\n'
-  printf '#   "comunidade" = só ERRO pro Sentry do projeto, com CPF/telefone/e-mail\n'
-  printf '#                  substituídos e token de URL redigido. Sem rastreamento de\n'
-  printf '#                  desempenho nem gravação contínua. O relatório pode incluir\n'
-  printf '#                  os instantes antes do erro, com texto e mídia mascarados.\n'
   printf '#   <dsn>        = manda pro SEU Sentry (aí com performance e replay).\n'
   printf '#   vazio        = DESLIGADA, igual a "off".\n'
   envq SENTRY_DSN "${SENTRY_DSN:-}"
@@ -2695,10 +2694,7 @@ $(c_ylw "═══════════════════════�
 
   $(t "Quando der 307, rode de novo o mesmo comando de instalação: ele confere")
   $(t "o que falta e termina, sem apagar nada.")
-
-  $(t "Travou? Leve o log para a comunidade — tem gente que já passou por isso:")
-
-       ${COMUNIDADE_GRATUITA_URL}
+$(comunidade_para_quem_travou)
 
 SEM_CADEADO
     trap apaga_temporarios EXIT
@@ -2726,10 +2722,7 @@ $(c_ylw "═══════════════════════�
   $(t "Depois de corrigir o .env, é só subir de novo (nada é perdido):")
 
        docker compose $(dc_files) up -d
-
-  $(t "Travou? Leve o log para a comunidade — tem gente que já passou por isso:")
-
-       ${COMUNIDADE_GRATUITA_URL}
+$(comunidade_para_quem_travou)
 
 INCOMPLETO
   # Sai != 0 para que automação (e o --yes) saiba que não terminou saudável,
@@ -2745,7 +2738,7 @@ fi
 telemetria_no_banner() {
   if [ "${SENTRY_DSN:-}" = "off" ]; then
     printf '%s\n' "$(t "  Telemetria: DESLIGADA — nenhum relatório de erro sai desta instalação.")"
-    printf '%s\n' "$(t "  Para ligar, ponha SENTRY_DSN=comunidade (ou o seu DSN) no .env e rode: {1}" "docker compose $(dc_files) up -d")"
+    printf '%s\n' "$(t "  Para ligar, ponha o DSN do seu Sentry em SENTRY_DSN no .env e rode: {1}" "docker compose $(dc_files) up -d")"
   else
     printf '%s\n' "$(t "  Telemetria: LIGADA — só relatórios de erro anonimizados vão ao Sentry do")"
     printf '%s\n' "$(t "  projeto. Para desligar, ponha SENTRY_DSN='off' no .env e rode: {1}" "docker compose $(dc_files) up -d")"
@@ -2787,14 +2780,7 @@ $(pendencia_da_ia)
        $(t "Configurações → Segurança (guarde os códigos de recuperação).")
        $(t "Perdeu o celular?") bash hostgator-setup-kit/reset-mfa.sh ${OWNER_EMAIL}
 $(pedido_de_estrela instalacao)
-
-$(c_grn "  ─── $(t "A comunidade") ──────────────────────────────────────")
-
-  $(t "É gratuita: dúvidas, o que outras pessoas montaram e quem roda este CRM:")
-
-       ${COMUNIDADE_GRATUITA_URL}
-
-  $(t "Comunidade paga do criador do projeto: {1}" "${COMUNIDADE_PAGA_URL}")
+$(comunidade_no_fim)
 
 $(telemetria_no_banner)
 
