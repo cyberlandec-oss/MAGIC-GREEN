@@ -12,7 +12,7 @@ import {
 
 import { carregarCatalogo, catalogoPronto } from "./catalogos";
 import { traduzir } from "./dicionario";
-import { normalizarIdioma, IDIOMA_PADRAO, type Idioma } from "./idiomas";
+import { normalizarIdioma, IDIOMA_DO_CODIGO, type Idioma } from "./idiomas";
 
 /**
  * O idioma da interface, com contexto PRÓPRIO — não pendurado no de autenticação.
@@ -56,7 +56,7 @@ import { normalizarIdioma, IDIOMA_PADRAO, type Idioma } from "./idiomas";
  * catálogo já está carregado, e nada aqui espera.
  */
 const Ctx = createContext<{ idioma: Idioma; aplicar: (i: Idioma) => void }>({
-  idioma: IDIOMA_PADRAO,
+  idioma: IDIOMA_DO_CODIGO,
   aplicar: () => {},
 });
 
@@ -70,7 +70,7 @@ const Ctx = createContext<{ idioma: Idioma; aplicar: (i: Idioma) => void }>({
  * o valor aqui, num `useEffect`, é a única leitura possível de fora sem
  * inventar um segundo mecanismo de estado.
  */
-let idiomaFora: Idioma = IDIOMA_PADRAO;
+let idiomaFora: Idioma = IDIOMA_DO_CODIGO;
 
 export function idiomaAtual(): Idioma {
   return idiomaFora;
@@ -114,7 +114,7 @@ export function IdiomaProvider({
     idiomaFora = idioma;
     document.documentElement.lang = idioma;
     return () => {
-      idiomaFora = IDIOMA_PADRAO;
+      idiomaFora = IDIOMA_DO_CODIGO;
     };
   }, [idioma]);
 

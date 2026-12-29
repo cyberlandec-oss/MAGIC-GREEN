@@ -110567,4 +110567,15 @@ begin
 end
 $proposta_do_negocio$;
 
+-- ---- empresa nova em espanhol, fuso do Equador e dólar (migration 9824) ----
+-- Espelho de supabase/migrations/20261229090000_9824_padroes_magic_green.sql. Só DEFAULT: nenhuma linha existente muda.
+alter table public.organizations
+  alter column locale set default 'es',
+  alter column timezone set default 'America/Guayaquil',
+  alter column currency set default 'USD';
+alter table public.crm_leads alter column currency set default 'USD';
+alter table public.crm_proposals alter column moeda set default 'USD';
+alter table public.catalog_products alter column moeda set default 'USD';
+alter table public.vendas_registradas alter column currency set default 'USD';
+
 notify pgrst, 'reload schema';

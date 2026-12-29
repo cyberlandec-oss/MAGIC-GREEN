@@ -55,7 +55,15 @@ import { IDIOMAS_VISIVEIS, type IdiomaVisivel } from "./registro";
 export type Idioma = IdiomaVisivel["codigo"];
 export const IDIOMAS: readonly Idioma[] = IDIOMAS_VISIVEIS.map((idioma) => idioma.codigo);
 
-export const IDIOMA_PADRAO: Idioma = "pt-BR";
+/**
+ * O idioma em que os textos estão ESCRITOS no código: a chave do dicionário.
+ * Vale onde ninguém pediu tradução nenhuma — componente fora do
+ * `IdiomaProvider`. Não é preferência de ninguém e não se troca por mercado.
+ */
+export const IDIOMA_DO_CODIGO: Idioma = "pt-BR";
+
+/** O idioma de quem não disse qual quer: visitante, empresa nova, perfil vazio. */
+export const IDIOMA_PADRAO: Idioma = "es";
 
 /**
  * O que veio do perfil é um idioma que sabemos servir?

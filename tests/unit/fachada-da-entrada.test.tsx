@@ -21,7 +21,7 @@ const mocks = vi.hoisted(() => ({
 
 vi.mock("@/lib/branding/saida", () => ({ marcaDaSaida: mocks.marcaDaSaida }));
 vi.mock("@/lib/supabase/server", () => ({ createClient: mocks.createClient }));
-vi.mock("next/headers", () => ({ headers: async () => new Headers() }));
+vi.mock("next/headers", () => ({ headers: async () => new Headers({ "accept-language": "pt-BR" }) }));
 vi.mock("@/components/auth/LoginForm", () => ({ LoginForm: () => null }));
 vi.mock("@/components/auth/EntrarComGoogle", () => ({ EntrarComGoogle: () => null }));
 
@@ -66,9 +66,9 @@ describe("a casca das telas de acesso", () => {
     expect(html).not.toContain("<img");
   });
 
-  it("sem logo e com o nome padrão do produto, o logotipo é inline (SVG), nunca <img>", async () => {
-    const { DEFAULT_APP_NAME } = await import("@/lib/branding");
-    const html = await fachada({ ...MARCA_PERSONALIZADA, nome: DEFAULT_APP_NAME });
+  it("sem logo e com o nome do projeto de origem, o logotipo é inline (SVG), nunca <img>", async () => {
+    const { NOME_DO_PROJETO_DE_ORIGEM } = await import("@/lib/branding");
+    const html = await fachada({ ...MARCA_PERSONALIZADA, nome: NOME_DO_PROJETO_DE_ORIGEM });
 
     expect(html).not.toContain("<img");
     expect(conteinerDoLogo(html)).toContain("<svg");

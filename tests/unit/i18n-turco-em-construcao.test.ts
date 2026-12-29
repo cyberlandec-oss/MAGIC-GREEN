@@ -15,7 +15,7 @@ describe("o turco está registrado, mas em construção", () => {
   });
   it("não é visível: não está em IDIOMAS e não normaliza", () => {
     expect(IDIOMAS).not.toContain("tr");
-    expect(normalizarIdioma("tr")).toBe("pt-BR");
+    expect(normalizarIdioma("tr")).toBe("es");
   });
   it("o navegador em turco não leva ao turco; o próximo idioma visível vence", () => {
     expect(parseAcceptLanguage("tr-TR,tr;q=0.9")).toBeNull();

@@ -51,7 +51,7 @@ export function ReservarServicoNaConversa({ contactId, conversationId, contactNa
   const [availability, setAvailability] = React.useState<DisponibilidadeDoServico[] | null>(null);
   const [selected, setSelected] = React.useState<DisponibilidadeDoServico | null>(null);
   const [spaceId, setSpaceId] = React.useState<string | null>(null);
-  const [zone, setZone] = React.useState("America/Sao_Paulo");
+  const [zone, setZone] = React.useState("America/Guayaquil");
   const [busy, setBusy] = React.useState(false);
   const [receipts, setReceipts] = React.useState<Receipt[] | null>(null);
   const command = React.useRef<{ body: string; key: string } | null>(null);

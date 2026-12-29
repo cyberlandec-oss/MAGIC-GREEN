@@ -150,7 +150,7 @@ const VERSAO = {
   created_by: null,
 };
 
-function abrirEditor(locale?: string) {
+function abrirEditor(locale = "pt-BR") {
   const qc = new QueryClient({ defaultOptions: { queries: { retry: false } } });
   const { container } = render(
     <IdiomaProvider locale={locale}>
@@ -602,7 +602,7 @@ describe("todo campo do formulário viaja em algum payload", () => {
  * item selecionado; item inexistente cai no vazio), no idioma pt e no es.
  */
 describe("editor de agente — quando falar: o cliente pede (#4345)", () => {
-  function abrirComVoz(quando: string, locale?: string) {
+  function abrirComVoz(quando: string, locale = "pt-BR") {
     acoes.salvar.mockResolvedValue({ ok: true, data: { version_id: "v2", version_number: 2 } });
     const versao = { ...VERSAO, voz_enabled: true, voz_quando: quando };
     const qc = new QueryClient({ defaultOptions: { queries: { retry: false } } });

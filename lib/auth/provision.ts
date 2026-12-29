@@ -151,9 +151,9 @@ export async function ensureTenantForUser(
     })
     : null;
 
-  // Idioma, fuso e moeda de quem está chegando. Em `pt-BR` o perfil é só
-  // `{ locale: "pt-BR" }`, o mesmo valor do default da coluna: a empresa
-  // brasileira nasce exatamente como nascia.
+  // Idioma, fuso e moeda de quem está chegando. Em `pt-BR` o perfil
+  // traz o fuso e a moeda do Brasil por extenso: os defaults da coluna são os do
+  // Equador (migration 9824).
   const meta = user.user_metadata ?? {};
   const perfil = perfilDaEmpresaNova({
     idioma:

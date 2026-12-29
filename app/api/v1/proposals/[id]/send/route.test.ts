@@ -670,8 +670,8 @@ describe("POST /api/v1/proposals/[id]/send", () => {
 
   it.each([
     // [negócio, proposta]
-    ["USD", "BRL"],
-    ["USD", "EUR"],
+    ["BRL", "USD"],
+    ["BRL", "EUR"],
   ])("negócio em %s, proposta em %s: envia, mantém o valor e diz por quê na linha do tempo", async (negocio, moeda) => {
     const mundo = montarMundoDeEnvio({ moedaDoNegocio: negocio, propostaOriginal: { moeda, total_cents: 550000 } });
     const res = await mundo.POST();
@@ -687,8 +687,8 @@ describe("POST /api/v1/proposals/[id]/send", () => {
 
   it.each([
     ["USD", "USD"],
-    // Real é o default da coluna: não conta como moeda declarada (#2475).
-    ["BRL", "EUR"],
+    // Dólar é o default da coluna: não conta como moeda declarada (#2475).
+    ["USD", "EUR"],
     [null, "EUR"],
   ])("negócio em %s, proposta em %s: grava o total e as frases seguem as de sempre", async (negocio, moeda) => {
     const mundo = montarMundoDeEnvio({ moedaDoNegocio: negocio, propostaOriginal: { moeda, total_cents: 550000 } });

@@ -550,7 +550,7 @@ sincronizar_smtp_do_gotrue() {
   set_env_var "$env_sb" SMTP_USER "$(valor_compose "$usuario")"
   set_env_var "$env_sb" SMTP_PASS "$(valor_compose "$senha")"
   set_env_var "$env_sb" SMTP_ADMIN_EMAIL "$(valor_compose "$remetente")"
-  set_env_var "$env_sb" SMTP_SENDER_NAME "$(valor_compose "${nome:-${APP_NAME:-DeskcommCRM}}")"
+  set_env_var "$env_sb" SMTP_SENDER_NAME "$(valor_compose "${nome:-${APP_NAME:-Magic Green}}")"
 }
 
 # A Resend também fala SMTP (smtp.resend.com:465, usuário `resend`, senha = a
@@ -722,7 +722,10 @@ idioma_da_instalacao() {  # idioma_da_instalacao [.env do app]
     4)       printf 'fr' ;;
     uk|uk-*) printf 'uk' ;;
     5)       printf 'uk' ;;
-    *)       printf 'pt-BR' ;;
+    pt|pt-*) printf 'pt-BR' ;;
+    1)       printf 'pt-BR' ;;
+    # Ausente ou desconhecido: o padrão do produto, o mesmo que o app usa no CORPO.
+    *)       printf 'es' ;;
   esac
 }
 
@@ -885,6 +888,10 @@ AVISO
 # de quantas pessoas chegaram ao fim de uma instalação.
 MARCA_ESTRELA_NOME=".deskcomm-estrela-pedida"
 pedido_de_estrela() {  # pedido_de_estrela <instalacao|atualizacao>
+  # Magic Green não pede estrela: o repositório do link é o do projeto de
+  # origem, e quem instala aqui é cliente deste produto. O resto da função fica
+  # para o merge das atualizações de lá continuar limpo.
+  [ "${PEDIR_ESTRELA:-0}" = 1 ] || return 0
   local marca="${PROJECT_DIR:-$PWD}/$MARCA_ESTRELA_NOME"
   local url="https://github.com/melgarafael/DeskcommCRM/blob/main/docs/obrigado.md"
   [ -e "$marca" ] && return 0

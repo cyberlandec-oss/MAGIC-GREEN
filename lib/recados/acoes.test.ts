@@ -73,6 +73,7 @@ vi.mock("@/lib/instalacao/config", () => ({
   },
 }));
 
+import { NOME_DO_PROJETO_DE_ORIGEM } from "@/lib/branding";
 import { alterarPreferencias, marcarRecados, registrarEventoDaFaixa } from "./acoes";
 import { esquecerRecados } from "./busca";
 import { lerPainelDosRecados } from "./painel";
@@ -100,6 +101,8 @@ const DESLIGAR_TUDO = { geral: false, avisos: false, oportunidades: false, orige
 const SEM_OPORTUNIDADES = { oportunidades: false, origem: "recado" } as const;
 
 beforeEach(() => {
+  // O canal é do projeto de origem: a marca "do produto" aqui é a dele.
+  h.env.APP_NAME = NOME_DO_PROJETO_DE_ORIGEM;
   h.linhas.clear();
   h.segurar = null;
   h.sobrescritas.length = 0;

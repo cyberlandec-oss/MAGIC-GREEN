@@ -6,7 +6,7 @@
  * non-2xx responses with structured info for the caller.
  */
 
-import { APP_USER_AGENT, NUVEMSHOP_API_BASE, type NuvemshopEvent } from "./config";
+import { userAgentDoApp, NUVEMSHOP_API_BASE, type NuvemshopEvent } from "./config";
 
 const REQUEST_TIMEOUT_MS = 15_000;
 
@@ -67,7 +67,7 @@ export class NuvemshopApiClient {
   private headers(extra?: HeadersInit): HeadersInit {
     return {
       Authentication: `bearer ${this.accessToken}`,
-      "User-Agent": APP_USER_AGENT,
+      "User-Agent": userAgentDoApp(),
       "Content-Type": "application/json",
       Accept: "application/json",
       ...(extra ?? {}),

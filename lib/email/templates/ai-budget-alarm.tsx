@@ -13,6 +13,7 @@
  * era o único dos três moldes cujo assunto tinha frase fixa. O texto mora no
  * dicionário da interface; nada de cópia paralela aqui dentro.
  */
+import { DEFAULT_APP_NAME } from "@/lib/branding";
 import { traduzir } from "@/lib/i18n/dicionario";
 import { IDIOMA_PADRAO, type Idioma } from "@/lib/i18n/idiomas";
 
@@ -43,7 +44,7 @@ export function buildBudgetAlarmEmail(opts: BudgetAlarmEmailOptions): {
   // O nome do produto continua AQUI, no arquivo que já é a dívida D1 da marca
   // (`tests/unit/branding.test.ts`) — não no dicionário, onde viraria ocorrência
   // nova de marca num arquivo novo. Tradução não é o lugar de resolver marca.
-  const subject = `${t("Alerta IA: orçamento atingiu {pct}", { pct: pctStr })} — DeskcommCRM`;
+  const subject = `${t("Alerta IA: orçamento atingiu {pct}", { pct: pctStr })} — ${DEFAULT_APP_NAME}`;
   const orgLine = opts.orgName
     ? `<p style="margin:0 0 16px;font-size:14px;color:#57534e">${escapeHtml(t("Organização:"))} <strong>${escapeHtml(opts.orgName)}</strong></p>`
     : "";

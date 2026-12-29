@@ -145,7 +145,7 @@ async function lerIaDoMolde(orgId: string): Promise<IaDoMolde | null> {
     quando: new Date(data.created_at as string).toLocaleString(
       tagDeIdioma(usuario?.idioma ?? normalizarIdioma(null)),
       {
-        timeZone: "America/Sao_Paulo",
+        timeZone: "America/Guayaquil",
         dateStyle: "short",
         timeStyle: "short",
       },

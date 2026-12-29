@@ -172,7 +172,7 @@ async function dadosDoAviso(
       phone_number: linha.phone_number,
     }),
     negocio: linha.negocio?.trim() || null,
-    fuso: linha.timezone || "America/Sao_Paulo",
+    fuso: linha.timezone || "America/Guayaquil",
   };
 }
 

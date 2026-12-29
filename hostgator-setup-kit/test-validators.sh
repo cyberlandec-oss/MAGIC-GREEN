@@ -180,7 +180,7 @@ echo "idioma: a gravação usa a MESMA tabela da validação (o código, não o 
 # primeiro idioma novo, e o sintoma é mudo: o menu aceita `3`, a normalização não
 # conhece `3` e a instalação nasce em português — foi o defeito do modo `--yes`,
 # que não passa por `v_locale` nenhuma e por isso nem recusa nem avisa.
-for par in "1:pt-BR" "2:es" "3:en" "4:fr" "5:uk" "pt-BR:pt-BR" "es:es" "en:en" "fr:fr" "uk:uk" ":pt-BR"; do
+for par in "1:pt-BR" "2:es" "3:en" "4:fr" "5:uk" "pt-BR:pt-BR" "es:es" "en:en" "fr:fr" "uk:uk" ":es"; do
   entrada="${par%%:*}"; esperado="${par##*:}"; obtido=""
   obtido="$(codigo_do_idioma "$entrada" 2>/dev/null || true)"
   if [ "$obtido" != "$esperado" ]; then
@@ -3738,7 +3738,19 @@ echo "estrela: o kit pede uma vez por instalação, e nunca pelo painel"
 # pedido some; o pedido volta a cada atualização (resmungo que ensina a ignorar
 # a saída); o pedido sai pelo painel, cujo rabo de saída vai para a tela do app,
 # onde vale a marca própria.
+# No Magic Green o pedido nasce DESLIGADO (o repositório é o do projeto de
+# origem): os casos abaixo ligam `PEDIR_ESTRELA=1` para continuar medindo a peça.
 (
+  PROJECT_DIR="$(mktemp -d)"
+  calado="$(unset PEDIR_ESTRELA; pedido_de_estrela instalacao; pedido_de_estrela atualizacao)"
+  rm -rf "$PROJECT_DIR"
+  if [ -n "$calado" ]; then
+    printf '  ✗ sem PEDIR_ESTRELA=1 o kit pediu a estrela do projeto de origem\n'; exit 1
+  fi
+  printf '  ✓ por padrão o kit não pede estrela\n'
+) || fail=1
+(
+  export PEDIR_ESTRELA=1
   PROJECT_DIR="$(mktemp -d)"
   inst="$(pedido_de_estrela instalacao)"
   inst2="$(pedido_de_estrela instalacao)"
@@ -3754,6 +3766,7 @@ echo "estrela: o kit pede uma vez por instalação, e nunca pelo painel"
 ) || fail=1
 TMP_ESTRELA="$(mktemp -d)"
 (
+  export PEDIR_ESTRELA=1
   montar_vps "$TMP_ESTRELA" "crmestrela" <<'STUB'
 #!/usr/bin/env bash
 printf '%s\n' "$*" >> "$DOCKER_LOG"

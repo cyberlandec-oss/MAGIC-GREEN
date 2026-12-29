@@ -21,11 +21,11 @@ const LEAD = "lead-1";
 const CONVERSA = "conversa-1";
 const CANAL = "canal-1";
 
-/** Sexta 18:00 em São Paulo — a faixa 09:00-18:00 seg-sex acabou de fechar. */
-const SEXTA_18H = new Date("2026-09-18T21:00:00.000Z");
-const SEGUNDA_09H = new Date("2026-09-21T12:00:00.000Z");
-/** Quinta 14:00 em São Paulo — dentro da faixa. */
-const QUINTA_14H = new Date("2026-09-17T17:00:00.000Z");
+/** Sexta 18:00 em Quito (o fuso padrão) — a faixa 09:00-18:00 seg-sex acabou de fechar. */
+const SEXTA_18H = new Date("2026-09-18T23:00:00.000Z");
+const SEGUNDA_09H = new Date("2026-09-21T14:00:00.000Z");
+/** Quinta 14:00 em Quito (o fuso padrão) — dentro da faixa. */
+const QUINTA_14H = new Date("2026-09-17T19:00:00.000Z");
 
 const FOLLOWUP_COM_FAIXA = {
   enabled: true,
@@ -99,7 +99,7 @@ function fakePool() {
     if (sql.includes("select current_node_id, status from followup_enrollments")) {
       return { rows: [{ current_node_id: "a1", status: "active" }], rowCount: 1 };
     }
-    if (sql.includes("select timezone from organizations")) return { rows: [{ timezone: "America/Sao_Paulo" }], rowCount: 1 };
+    if (sql.includes("select timezone from organizations")) return { rows: [{ timezone: "America/Guayaquil" }], rowCount: 1 };
     return { rows: [], rowCount: 0 };
   });
   return { query } as never;

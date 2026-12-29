@@ -70,8 +70,8 @@ export type LeituraDaJornada =
        * ⚠️ O FUSO FOI SUPOSTO, NÃO ESCOLHIDO — e depois do parse isso é
        * INDISTINGUÍVEL.
        *
-       * `availabilityScheduleSchema` tem `.default("America/Sao_Paulo")`.
-       * Medido: quem nunca configurou devolve `{timezone:"America/Sao_Paulo",
+       * `availabilityScheduleSchema` tem `.default("America/Guayaquil")`.
+       * Medido: quem nunca configurou devolve `{timezone:"America/Guayaquil",
        * windows:[]}` e quem ESCOLHEU São Paulo devolve exatamente a mesma
        * coisa. O default preenche e não deixa rastro, então esta distinção só
        * existe se for capturada AQUI, no único ponto que ainda tem o jsonb cru

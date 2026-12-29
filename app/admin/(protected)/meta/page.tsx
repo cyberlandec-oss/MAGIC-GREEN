@@ -93,7 +93,7 @@ function formatar(iso: string | null, idioma: Idioma): string | null {
     // Fuso fixo pelo mesmo motivo de `/admin/google`: a linha é da INSTALAÇÃO,
     // não há organização de onde tirar um, e formatar no cliente faria o HTML
     // servido e a hidratação divergirem.
-    timeZone: "America/Sao_Paulo",
+    timeZone: "America/Guayaquil",
     dateStyle: "short",
     timeStyle: "short",
   });

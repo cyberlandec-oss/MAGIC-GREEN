@@ -20,7 +20,7 @@ import { partesNoFuso } from "@/lib/agenda/fuso";
 import { eDiaEHoraDaAgenda, type AgendaDoGatilho } from "@/lib/automation/gatilho-de-agenda";
 
 /** Fuso de quem não declarou o seu — o mesmo padrão do resto do produto. */
-export const FUSO_PADRAO = "America/Sao_Paulo";
+export const FUSO_PADRAO = "America/Guayaquil";
 
 /**
  * A hora local em que a varredura age.

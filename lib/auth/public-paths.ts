@@ -315,11 +315,11 @@ export const PUBLIC_PATHS: RegExp[] = [
   // sub-path futuro nascer público de carona.
   /^\/email-templates\/(confirmation|recovery)$/,
   // Documentos legais. O checkbox obrigatório de `/onboarding/welcome` linka os
-  // dois, e o aceite acontece antes de a pessoa ter qualquer coisa no sistema —
+  // dois primeiros, e o aceite acontece antes de a pessoa ter qualquer coisa no sistema —
   // exigir sessão para LER o que se está aceitando inverte a ordem. Âncorado nos
-  // dois nomes de propósito: `/^\/legal/` deixaria qualquer sub-path futuro
+  // três nomes de propósito: `/^\/legal/` deixaria qualquer sub-path futuro
   // nascer público de carona.
-  /^\/legal\/(terms|privacy)$/,
+  /^\/legal\/(terms|privacy|licenses)$/,
 ];
 
 export function isPublicPath(pathname: string): boolean {

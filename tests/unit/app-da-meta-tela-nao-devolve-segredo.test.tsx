@@ -128,7 +128,7 @@ describe("/admin/meta — o que a página entrega ao navegador", () => {
       temNoAmbiente: true,
       leituraFalhou: false,
     });
-    expect(props.tokenGeradoEm).toBe("15/09/2026, 10:00");
+    expect(props.tokenGeradoEm).toBe("15/09/2026, 08:00");
     expect(decifrar).not.toHaveBeenCalled();
   });
 

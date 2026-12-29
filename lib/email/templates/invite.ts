@@ -51,7 +51,7 @@ export function buildInviteEmail(opts: InviteEmailOptions): {
     preencher(traduzir(texto, idioma), valores);
 
   const expiresStr = opts.expiresAt.toLocaleString(idioma, {
-    timeZone: "America/Sao_Paulo",
+    timeZone: "America/Guayaquil",
   });
   const marca = opts.marca.nome;
   const subject = t("{convidador} convidou você para a {organizacao} no {marca}", {

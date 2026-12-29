@@ -329,9 +329,9 @@ describe("conversas/exporta-pdf", () => {
 
     expect(linhas.map((l) => l.id)).toEqual(["m1", "m2", "m3"]);
     expect(linhas.map((l) => l.horario)).toEqual([
-      "01/09/2026 09:00",
-      "01/09/2026 09:02",
-      "01/09/2026 09:05",
+      "01/09/2026 07:00",
+      "01/09/2026 07:02",
+      "01/09/2026 07:05",
     ]);
     expect(linhas.map((l) => l.autor)).toEqual(["José da Silva", "José da Silva", "Ana Souza"]);
     expect(linhas.map((l) => l.direcao)).toEqual(["inbound", "inbound", "outbound"]);
@@ -354,9 +354,9 @@ describe("conversas/exporta-pdf", () => {
 
     // Sem idioma declarado, o default continua o de antes: português.
     expect(horariosDe(IDIOMA_PADRAO)).toEqual([
-      "01/09/2026 09:00",
-      "01/09/2026 09:02",
-      "01/09/2026 09:05",
+      "01/09/2026 07:00",
+      "01/09/2026 07:02",
+      "01/09/2026 07:05",
     ]);
   });
 

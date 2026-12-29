@@ -72,7 +72,7 @@ export const dynamic = "force-dynamic";
 export const HORA_DE_PARABENIZAR = 9;
 
 /** Fuso de quem não declarou o seu — o mesmo padrão do resto do produto. */
-const FUSO_PADRAO = "America/Sao_Paulo";
+const FUSO_PADRAO = "America/Guayaquil";
 
 /** O PostgREST monta a lista do `in` dentro da URL, e URL tem fim. */
 const TAMANHO_DO_LOTE = 100;

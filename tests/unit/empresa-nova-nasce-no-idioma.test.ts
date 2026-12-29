@@ -72,10 +72,22 @@ describe("perfilDaEmpresaNova — a regra", () => {
     });
   });
 
-  it("⭐ pt-BR nasce como sempre nasceu: só o idioma, os defaults da coluna para o resto", () => {
+  it("⭐ pt-BR nasce no Brasil por extenso; sem pista nenhuma, os defaults da coluna (Equador)", () => {
     // Mesmo com o navegador fora do Brasil: o cadastro em português não muda.
-    expect(perfilDaEmpresaNova({ idioma: "pt-BR", fuso: "Europe/Madrid" })).toEqual({ locale: "pt-BR" });
-    expect(perfilDaEmpresaNova({})).toEqual({ locale: "pt-BR" });
+    expect(perfilDaEmpresaNova({ idioma: "pt-BR", fuso: "Europe/Madrid" })).toEqual({
+      locale: "pt-BR",
+      timezone: "America/Sao_Paulo",
+      currency: "BRL",
+    });
+    expect(perfilDaEmpresaNova({})).toEqual({ locale: "es" });
+  });
+
+  it("⭐ Equador: espanhol, fuso de Guayaquil e dólar", () => {
+    expect(perfilDaEmpresaNova({ idioma: "es", fuso: "America/Guayaquil" })).toMatchObject({
+      locale: "es",
+      timezone: "America/Guayaquil",
+      currency: "USD",
+    });
   });
 
   it("idioma da tela vence o cabeçalho; idioma desconhecido cai no cabeçalho", () => {
@@ -230,7 +242,7 @@ describe("ensureTenantForUser — a empresa nasce com o perfil", () => {
     expect(org?.payload).not.toHaveProperty("country");
   });
 
-  it("⭐ cadastro em português: o INSERT é o de sempre", async () => {
+  it("⭐ cadastro em português: o INSERT leva o Brasil por extenso", async () => {
     const { ensureTenantForUser } = await import("@/lib/auth/provision");
     await ensureTenantForUser({
       id: "u-2",
@@ -243,9 +255,7 @@ describe("ensureTenantForUser — a empresa nasce com o perfil", () => {
     });
 
     const org = escritas.find((e) => e.tabela === "organizations" && e.op === "insert");
-    expect(org?.payload).toMatchObject({ locale: "pt-BR" });
-    expect(org?.payload).not.toHaveProperty("timezone");
-    expect(org?.payload).not.toHaveProperty("currency");
+    expect(org?.payload).toMatchObject({ locale: "pt-BR", timezone: "America/Sao_Paulo", currency: "BRL" });
     expect(org?.payload).not.toHaveProperty("country");
   });
 

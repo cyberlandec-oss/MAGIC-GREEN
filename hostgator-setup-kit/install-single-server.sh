@@ -70,8 +70,8 @@ validar_dominio() {
 # (`pt-BR`, `es`, `en`, `fr`, `uk`), e quem acrescentar idioma acrescenta nas duas pontas.
 codigo_do_idioma() {  # codigo_do_idioma <''|1|2|3|4|5|pt-BR|es|en|fr|uk> → pt-BR|es|en|fr|uk
   case "$1" in
-    ''|1|pt-BR) printf 'pt-BR' ;;
-    2|es)       printf 'es' ;;
+    1|pt-BR)    printf 'pt-BR' ;;
+    ''|2|es)    printf 'es' ;;
     3|en)       printf 'en' ;;
     4|fr)       printf 'fr' ;;
     5|uk)       printf 'uk' ;;
@@ -175,16 +175,16 @@ validar_dominio "$domain" || die "Dominio invalido. Informe somente o host, sem 
 # não tinha como nascer em espanhol nem em inglês, nem por variável de
 # ambiente. A escolha segue a do install.sh — mesma tabela (`codigo_do_idioma`)
 # e o ambiente/.env já preenchido manda, para a reexecução preservar o idioma.
-# Sem valor, pergunta o menu; sem terminal, o `read` vazio cai em pt-BR.
+# Sem valor, pergunta o menu; sem terminal, o `read` vazio cai em es.
 idioma_do_ambiente="${APP_LOCALE:-}"
 if [[ -z "$idioma_do_ambiente" && -f "$ROOT_DIR/.env" ]]; then
   idioma_do_ambiente="$(ler_env "$ROOT_DIR/.env" APP_LOCALE)"
 fi
 if [[ -z "$idioma_do_ambiente" ]]; then
-  printf 'Idioma do sistema — 1) Português  2) Español  3) English  4) Français  5) Українська (Enter = Português): ' >&2
+  printf 'Idioma do sistema — 1) Português  2) Español  3) English  4) Français  5) Українська (Enter = Español): ' >&2
   read -r idioma_do_ambiente || true
 fi
-APP_LOCALE="$(codigo_do_idioma "${idioma_do_ambiente:-}")" || APP_LOCALE="pt-BR"
+APP_LOCALE="$(codigo_do_idioma "${idioma_do_ambiente:-}")" || APP_LOCALE="es"
 unset idioma_do_ambiente
 # A porta do gateway do Supabase no host (loopback). O padrão da ref é 8000, que
 # num Coolify é a do painel. Validada aqui, antes de baixar qualquer coisa; é
@@ -407,7 +407,7 @@ set_env_var "$app_env" SUPABASE_DB_URL "postgresql://postgres:${postgres_passwor
 # publicada das TRES imagens e grava numero de versao (nunca tag movel).
 set_env_var "$app_env" OWNER_EMAIL "$owner_email"
 set_env_var "$app_env" OWNER_PASSWORD "$owner_password"
-set_env_var "$app_env" APP_NAME DeskcommCRM
+set_env_var "$app_env" APP_NAME "$(valor_compose "Magic Green")"
 set_env_var "$app_env" APP_LOCALE "$APP_LOCALE"
 # IA: nenhuma chave e gravada, entao ela nasce sem credencial (desligada) e o
 # fim do install.sh aponta o caminho em IA > Credenciais. Chaves NAO sao

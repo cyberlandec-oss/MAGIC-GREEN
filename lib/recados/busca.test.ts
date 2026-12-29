@@ -79,7 +79,7 @@ vi.mock("@/lib/instalacao/config", () => {
   };
 });
 
-import { DEFAULT_APP_NAME, enderecoDoPedidoDeEstrela } from "@/lib/branding";
+import { NOME_DO_PROJETO_DE_ORIGEM, enderecoDoPedidoDeEstrela } from "@/lib/branding";
 
 import { alterarPreferencias, marcarRecados, registrarEventoDaEstreia, registrarEventoDaFaixa } from "./acoes";
 import { ORIGEM_DOS_RECADOS, esquecerRecados } from "./busca";
@@ -132,6 +132,8 @@ function liberar() {
 }
 
 beforeEach(() => {
+  // O canal é do projeto de origem: a marca "do produto" aqui é a dele.
+  h.env.APP_NAME = NOME_DO_PROJETO_DE_ORIGEM;
   h.linhas.clear();
   h.leituras = 0;
   h.leituraFalha = false;
@@ -323,8 +325,8 @@ describe("a busca", () => {
     liberar();
     const repositorio = enderecoDoPedidoDeEstrela({
       adminDaPlataforma: true,
-      marcaDaInstalacao: { name: DEFAULT_APP_NAME, logoUrl: null },
-      marcaDaOrganizacao: { name: DEFAULT_APP_NAME, logoUrl: null },
+      marcaDaInstalacao: { name: NOME_DO_PROJETO_DE_ORIGEM, logoUrl: null },
+      marcaDaOrganizacao: { name: NOME_DO_PROJETO_DE_ORIGEM, logoUrl: null },
     });
     const versao = { ...recado("versao-nova", "aviso"), acao: { rotulo: "Ver a versão", url: `${repositorio}/releases/tag/v1.170.0` } };
     const interno = { ...recado("atualize", "aviso"), acao: { rotulo: "Atualizar", url: TELA_DE_ATUALIZACAO } };

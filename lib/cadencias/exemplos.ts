@@ -12,7 +12,7 @@ export function configuracaoPadrao(): ConfiguracaoDaCadencia {
     somenteEmailValidado: false,
     caixaPadraoId: null,
     janela: { inicio: "08:00", fim: "18:00", dias: ["seg", "ter", "qua", "qui", "sex"] },
-    fuso: "America/Sao_Paulo",
+    fuso: "America/Guayaquil",
     limiteDiarioPorCaixa: 40,
     paradas: { respondeu: false, bounce: false, descadastro: true, ganhoOuPerdido: true },
   };

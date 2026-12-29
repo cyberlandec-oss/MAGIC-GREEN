@@ -12,7 +12,7 @@ import { portasLegiveis } from "@/lib/extensions/portas-legiveis";
 import { localize, type ExtensionManifest } from "@/lib/extensions/manifest";
 import type { ExtensionGuideView } from "@/lib/extensions/view";
 import { traduzir } from "@/lib/i18n/dicionario";
-import { IDIOMA_PADRAO, type Idioma } from "@/lib/i18n/idiomas";
+import { IDIOMA_DO_CODIGO, type Idioma } from "@/lib/i18n/idiomas";
 import { hubSections, type NavGroupId } from "@/lib/navigation/registry";
 import { BookOpen, Lightbulb, ListChecks, Warning } from "@/lib/ui/icons";
 
@@ -94,7 +94,7 @@ export function NavHub({
   interfaceSettings,
   modulosLigados,
   capacidadesLigadas,
-  locale = IDIOMA_PADRAO,
+  locale = IDIOMA_DO_CODIGO,
   extensionGuides = [],
   extensionsUnavailable = false,
   cartaoExtra,

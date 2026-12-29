@@ -118,7 +118,7 @@ describe("POST /api/v1/products — a moeda vem da organização", () => {
 
   /**
    * A leitura da organização pode falhar (linha some, RLS nega). `moedaDaOrganizacao()`
-   * escreve `MOEDA_PADRAO` ('BRL') EXPLÍCITO no insert — não é o `default` da
+   * escreve `MOEDA_PADRAO` ('USD') EXPLÍCITO no insert — não é o `default` da
    * coluna que decide, porque a rota manda um valor no corpo do insert de
    * qualquer forma. O nome deste teste dizia o contrário antes da revisão: o
    * `default` da coluna nunca chega a ser exercitado por este caminho.
@@ -127,10 +127,10 @@ describe("POST /api/v1/products — a moeda vem da organização", () => {
     vi.mocked(createClient).mockResolvedValue(supabaseCom(null) as never);
     const { POST } = await import("./route");
 
-    const resposta = await POST(pedido({ ...PRODUTO, moeda: "USD" }));
+    const resposta = await POST(pedido({ ...PRODUTO, moeda: "BRL" }));
 
     expect(resposta.status).toBe(201);
-    expect(inserido).toMatchObject({ moeda: "BRL" });
+    expect(inserido).toMatchObject({ moeda: "USD" });
     expect(orgIdLido).toBe(ORG_ID);
   });
 });

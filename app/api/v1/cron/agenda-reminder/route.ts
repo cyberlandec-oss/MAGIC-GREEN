@@ -738,7 +738,7 @@ async function handle(req: NextRequest): Promise<Response> {
       // O instante do último carimbo (#2243): sem ele a limpeza dos degraus
       // da data antiga fica de fora e a remarcação para mais longe não rearma.
       enviadoEm: linha.reminder_sent_at ? new Date(linha.reminder_sent_at) : null,
-      timezone: (await organizacaoDe(linha.organization_id))?.timezone ?? "America/Sao_Paulo",
+      timezone: (await organizacaoDe(linha.organization_id))?.timezone ?? "America/Guayaquil",
     });
     if (pendentes.length === 0) {
       pular("ainda_nao");
@@ -830,7 +830,7 @@ async function handle(req: NextRequest): Promise<Response> {
       nomeDoContato: nomeDoContato(contato),
       titulo: linha.title,
       quando: new Date(linha.starts_at),
-      timezone: organizacao?.timezone ?? "America/Sao_Paulo",
+      timezone: organizacao?.timezone ?? "America/Guayaquil",
       local: linha.location_details ?? tipo.location_details ?? null,
       lugar: (() => {
         const cr = linha.calendar_resources;

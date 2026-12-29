@@ -79,7 +79,7 @@ function safeConfig(row: ConnectionRow | null): AmigoSafeConfig {
       token_last4: null,
       validated_at: null,
       default_place_id: null,
-      timezone: "America/Sao_Paulo",
+      timezone: "America/Guayaquil",
       reminders_enabled: false,
       last_sync_at: null,
       last_error: null,

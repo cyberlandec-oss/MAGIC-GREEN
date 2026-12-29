@@ -42,7 +42,7 @@ function FormularioDeRepasse({
 }) {
   const t = (texto: string) => traduzir(texto, idioma);
   const router = useRouter();
-  const primeiraMoeda = grupo.aPagar[0]?.moeda ?? grupo.repasses[0]?.moeda ?? "BRL";
+  const primeiraMoeda = grupo.aPagar[0]?.moeda ?? grupo.repasses[0]?.moeda ?? "USD";
   const [competencia, setCompetencia] = useState(competenciaAtual);
   const [moeda, setMoeda] = useState(primeiraMoeda);
   const [valor, setValor] = useState(() => {

@@ -251,7 +251,7 @@ export async function carregarContextoDoAtendimento(db: Queryable, ids: { tenant
           -- fim do último dia, como o valid_until de proposta.
           and (e.valid_until is null or e.valid_until >= (now() at time zone coalesce(
                 (select o.timezone from organizations o join pg_timezone_names z on z.name=o.timezone where o.id=$1),
-                'America/Sao_Paulo'))::date)
+                'America/Guayaquil'))::date)
         order by created_at desc limit 9) x) as auxiliares,
     (select jsonb_build_object('jev',settings->'jev','timezone',timezone,
       'promise_table',(select version_id from promise_table_pointers where organization_id=$1),

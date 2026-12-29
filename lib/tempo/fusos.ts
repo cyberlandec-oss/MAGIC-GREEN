@@ -124,7 +124,7 @@ export const FUSOS_DO_ONBOARDING: { id: string; cidade: string }[] = [
  * linha em `channel_knobs`). Coincidem hoje; unificar os dois faria uma
  * decisão de anti-ban mudar o relógio do agente.
  */
-export const FUSO_PADRAO = "America/Sao_Paulo";
+export const FUSO_PADRAO = "America/Guayaquil";
 
 /**
  * O runtime consegue usar este fuso?

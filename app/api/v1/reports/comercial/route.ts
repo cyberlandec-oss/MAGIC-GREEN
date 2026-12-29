@@ -95,7 +95,7 @@ import { createClient } from "@/lib/supabase/server";
 export const dynamic = "force-dynamic";
 
 /** Moeda de reserva quando a organização não declara a própria. */
-const MOEDA_PADRAO = "BRL";
+const MOEDA_PADRAO = "USD";
 
 /**
  * O nome do contato vem no MESMO pedido (recurso embutido pelo FK). É o que

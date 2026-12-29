@@ -30,8 +30,8 @@ describe("o bootstrap grava os idiomas que o registro serve (#7103)", () => {
   });
 
   it("valor desconhecido fecha no padrão sem derrubar a instalação", () => {
-    expect(normalizarIdioma("tlh")).toBe("pt-BR");
-    expect(normalizarIdioma("")).toBe("pt-BR");
-    expect(normalizarIdioma(undefined)).toBe("pt-BR");
+    expect(normalizarIdioma("tlh")).toBe("es");
+    expect(normalizarIdioma("")).toBe("es");
+    expect(normalizarIdioma(undefined)).toBe("es");
   });
 });

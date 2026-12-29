@@ -57,7 +57,7 @@ const guardrailWindowCheck = z.object({
   kind: z.literal("window_check"),
   start_hour: z.number().int().min(0).max(23),
   end_hour: z.number().int().min(0).max(23),
-  timezone: z.string().default("America/Sao_Paulo"),
+  timezone: z.string().default("America/Guayaquil"),
   reason: z.string().min(1),
 });
 

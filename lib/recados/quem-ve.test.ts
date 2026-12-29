@@ -12,6 +12,7 @@ const h = vi.hoisted(() => ({
 vi.mock("@/lib/env", () => ({ env: h.env }));
 vi.mock("@/lib/branding/instalacao", () => ({ marcaDaInstalacaoOuErro: async () => h.marca }));
 
+import { NOME_DO_PROJETO_DE_ORIGEM } from "@/lib/branding";
 import type { SupportContext } from "@/lib/impersonate/support";
 
 import { CHAVES_EMBUTIDAS } from "./chaves";
@@ -32,7 +33,7 @@ const suporte: SupportContext = {
 
 beforeEach(() => {
   h.env.RECADOS_CHAVE_PUBLICA = "uma-chave-de-teste";
-  h.env.APP_NAME = "";
+  h.env.APP_NAME = NOME_DO_PROJETO_DE_ORIGEM; // o canal é do projeto de origem
   h.env.APP_LOGO_URL = "";
   h.marca = null;
 });
@@ -59,7 +60,7 @@ describe("temMarcaPropria", () => {
     expect(await temMarcaPropria()).toBe(false);
     h.env.APP_NAME = "Acme CRM";
     expect(await temMarcaPropria()).toBe(true);
-    h.env.APP_NAME = "";
+    h.env.APP_NAME = NOME_DO_PROJETO_DE_ORIGEM; // o canal é do projeto de origem
     h.marca = { logo_url: "https://cdn.exemplo.test/logo.png" };
     expect(await temMarcaPropria()).toBe(true);
   });

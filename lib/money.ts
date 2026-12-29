@@ -514,7 +514,7 @@ export const MOEDAS_SERVIDAS = ["AOA", "BRL", "EUR", "MXN", "PEN", "USD"] as con
 export type MoedaServida = (typeof MOEDAS_SERVIDAS)[number];
 
 /** O que o `default` da coluna grava quando ninguém escolheu. */
-export const MOEDA_PADRAO: MoedaServida = "BRL";
+export const MOEDA_PADRAO: MoedaServida = "USD";
 
 /**
  * A moeda guardada, se o produto souber servi-la — senão, o padrão.

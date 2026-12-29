@@ -169,7 +169,7 @@ beforeEach(() => {
   sonda.upsertsPeloServico.length = 0;
   vi.mocked(requireRole).mockResolvedValue({
     ok: true,
-    user: { id: USER_ID },
+    user: { id: USER_ID, idioma: "pt-BR" },
     org: { orgId: ORG_ID },
   } as never);
 });

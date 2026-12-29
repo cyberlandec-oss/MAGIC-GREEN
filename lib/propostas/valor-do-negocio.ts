@@ -20,8 +20,8 @@ import { MOEDA_PADRAO } from "@/lib/money";
  * organização tinha quando ela nasceu; o negócio guarda a dele mesmo que a
  * organização troque depois.
  *
- * `'BRL'` conta como "não declarada", como na comanda do ganho (#2475): é o default
- * da coluna, e não dá para separar o real escolhido do real que ninguém escolheu.
+ * `MOEDA_PADRAO` conta como "não declarada", como na comanda do ganho (#2475): é o
+ * default da coluna, e não dá para separar o dólar escolhido do que ninguém escolheu.
  * Esse negócio, e o que não tem moeda gravada, seguem recebendo o valor.
  */
 export function negocioEmOutraMoeda(

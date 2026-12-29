@@ -4,7 +4,7 @@ import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 
 import { NAV_DESTINATIONS } from "@/lib/navigation/registry";
-import { IDIOMA_PADRAO } from "@/lib/i18n/idiomas";
+import { IDIOMA_DO_CODIGO } from "@/lib/i18n/idiomas";
 import { REGISTRO_DE_IDIOMAS } from "@/lib/i18n/registro";
 import {
   COBERTURA_MINIMA_DAS_TELAS_PRINCIPAIS,
@@ -75,7 +75,7 @@ const MEDICAO = medirFrasesDasTelasPrincipais(TELAS_PRINCIPAIS.map((tela) => tel
  */
 function medir(codigo: string): CoberturaDeTelasPrincipais {
   const total = MEDICAO.frases.size;
-  if (codigo === IDIOMA_PADRAO) return { traduzidas: total, total };
+  if (codigo === IDIOMA_DO_CODIGO) return { traduzidas: total, total };
   return coberturaDoCatalogo(catalogo(codigo), MEDICAO.frases);
 }
 

@@ -121,7 +121,7 @@ function versao(extra: Record<string, unknown> = {}) {
 
 const FUNIS = [{ id: FUNIL, name: "Clínicas", is_default: true }];
 
-function abrirEditor(v: Record<string, unknown> = versao(), locale?: string) {
+function abrirEditor(v: Record<string, unknown> = versao(), locale = "pt-BR") {
   const qc = new QueryClient({ defaultOptions: { queries: { retry: false } } });
   render(
     <IdiomaProvider locale={locale}>

@@ -16,7 +16,16 @@
  * runtime em vez de lida do bundle.
  */
 
-export const DEFAULT_APP_NAME = "DeskcommCRM";
+export const DEFAULT_APP_NAME = "Magic Green";
+
+/**
+ * O nome do projeto de código aberto do qual este produto deriva (MIT, ver
+ * `LICENSE` e `/legal/licenses`). NÃO é a marca do produto: existe só para
+ * `marcaEhADoProduto` — o símbolo e o logotipo de `lib/branding/desenho.ts`
+ * soletram ESTE nome, e o pedido de estrela aponta para o repositório DELE.
+ * Como o padrão passou a ser outro, os dois não aparecem em Magic Green.
+ */
+export const NOME_DO_PROJETO_DE_ORIGEM = "DeskcommCRM";
 
 /**
  * O endereço do repositório do produto. NÃO é exportado de propósito: a única
@@ -113,7 +122,7 @@ export function resolveBranding(
  * escrita, só pintada de outro jeito.
  */
 export function marcaEhADoProduto(marca: Pick<Branding, "name" | "logoUrl">): boolean {
-  return marca.logoUrl === null && marca.name === DEFAULT_APP_NAME;
+  return marca.logoUrl === null && marca.name === NOME_DO_PROJETO_DE_ORIGEM;
 }
 
 /**

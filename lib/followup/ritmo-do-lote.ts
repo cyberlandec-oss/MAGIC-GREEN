@@ -65,7 +65,7 @@ export const RITMO_DO_LOTE_PADRAO: RitmoDoLote = {
   por_dia: 20,
   hora_inicio: 10,
   hora_fim: 18,
-  fuso: "America/Sao_Paulo",
+  fuso: "America/Guayaquil",
 };
 
 export interface VagaDoLote {

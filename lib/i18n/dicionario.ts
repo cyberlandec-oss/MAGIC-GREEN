@@ -11491,6 +11491,10 @@ export const DICIONARIO: Traducoes = {
   },
   "Li e aceito os": { es: "Leí y acepto los" },
   "Termos de Uso": { es: "Términos de Uso" },
+  "Licenças de terceiros": { es: "Licencias de terceros" },
+  "Software de terceiros incluído em": { es: "Software de terceros incluido en" },
+  "Este produto é baseado neste projeto, usado sob a licença abaixo. Os autores dele não têm vínculo com este produto nem o endossam.": { es: "Este producto está basado en este proyecto, usado bajo la licencia que aparece abajo. Sus autores no tienen vínculo con este producto ni lo avalan." },
+  "Outros componentes principais": { es: "Otros componentes principales" },
   "e a": { es: "y la" },
   "Política de Privacidade": { es: "Política de Privacidad" },
   "Continuar": { es: "Continuar" },
@@ -12892,8 +12896,8 @@ export const DICIONARIO: Traducoes = {
   "As regras de uso desta instalação do": { es: "Las reglas de uso de esta instalación de" },
   "1. Quem é quem": { es: "1. Quién es quién" },
   "O": { es: "El" },
-  "é um software de código aberto instalado e operado por": {
-    es: "es un software de código abierto instalado y operado por",
+  "é um software instalado e operado por": {
+    es: "es un software instalado y operado por",
   },
   "daqui em diante": { es: "de aquí en adelante" },
   "o operador": { es: "el operador" },

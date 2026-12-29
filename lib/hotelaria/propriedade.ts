@@ -59,7 +59,7 @@ export function propriedadeDaLinha(linha: LinhaDaPropriedade): PropriedadeLida {
     id: String(linha.id),
     organization_id: String(linha.organization_id),
     nome: String(linha.nome ?? ""),
-    fuso: String(linha.fuso ?? "America/Sao_Paulo"),
+    fuso: String(linha.fuso ?? "America/Guayaquil"),
     adaptador: String(linha.adaptador ?? "universal"),
     mapeamento: mapeamento.success ? mapeamento.data : {},
     funil_id: (linha.funil_id as string | null) ?? null,

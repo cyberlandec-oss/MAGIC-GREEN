@@ -4,13 +4,13 @@
  */
 import { describe, expect, it } from "vitest";
 
-import { DEFAULT_APP_NAME, enderecoDoPedidoDeEstrela } from "@/lib/branding";
+import { NOME_DO_PROJETO_DE_ORIGEM, enderecoDoPedidoDeEstrela } from "@/lib/branding";
 
 import { DESTINOS_DE_OPORTUNIDADE, TELA_DE_ATUALIZACAO, destinoPermitido, levaAoRepositorioDoProduto } from "./destinos";
 
 // O endereço do repositório mora só em `lib/branding.ts`; o teste o pega da
 // única saída que o entrega, em vez de repetir o endereço aqui.
-const DO_PRODUTO = { name: DEFAULT_APP_NAME, logoUrl: null };
+const DO_PRODUTO = { name: NOME_DO_PROJETO_DE_ORIGEM, logoUrl: null };
 const GITHUB = enderecoDoPedidoDeEstrela({
   adminDaPlataforma: true,
   marcaDaInstalacao: DO_PRODUTO,

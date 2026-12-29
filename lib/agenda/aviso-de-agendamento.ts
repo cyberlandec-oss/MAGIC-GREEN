@@ -840,7 +840,7 @@ export function createSupabaseAvisoDeAgendamentoDb(
 
     async fusoDaOrganizacao(orgId) {
       const { data } = await admin.from("organizations").select("timezone").eq("id", orgId).maybeSingle();
-      return (data as { timezone?: string | null } | null)?.timezone || "America/Sao_Paulo";
+      return (data as { timezone?: string | null } | null)?.timezone || "America/Guayaquil";
     },
 
     async carregaAgendamento(orgId, appointmentId) {

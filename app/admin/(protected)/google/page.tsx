@@ -78,7 +78,7 @@ export default async function Page() {
               // Fuso fixo porque a coluna é da INSTALAÇÃO: não há organização
               // resolvida nesta tela de onde tirar um, e formatar no cliente
               // faria o HTML servido e a hidratação divergirem.
-              timeZone: "America/Sao_Paulo",
+              timeZone: "America/Guayaquil",
               dateStyle: "short",
               timeStyle: "short",
             })

@@ -28,7 +28,7 @@ afterEach(cleanup);
 
 async function preencher(u: ReturnType<typeof userEvent.setup>, preco: string) {
   await u.type(screen.getByLabelText("Nome do plano"), "Pro");
-  await u.type(screen.getByLabelText("Preço (BRL)"), preco);
+  await u.type(screen.getByLabelText("Preço (USD)"), preco);
   await u.clear(screen.getByLabelText("Dias de teste grátis"));
   await u.type(screen.getByLabelText("Dias de teste grátis"), "7");
   await u.type(screen.getByLabelText("Máximo de pessoas"), "5");
@@ -42,24 +42,24 @@ describe("Planos da instalação", () => {
     await u.click(screen.getByRole("button", { name: "Salvar plano" }));
     await waitFor(() => expect(h.post).toHaveBeenCalledTimes(1));
     expect(h.post).toHaveBeenCalledWith("/api/v1/admin/cobranca/planos", {
-      nome: "Pro", preco_cents: 9990, moeda: "BRL", intervalo: "mes", trial_dias: 7,
+      nome: "Pro", preco_cents: 9990, moeda: "USD", intervalo: "mes", trial_dias: 7,
       max_assentos: 5, max_canais: null, teto_ia_usd_cents: null,
     });
     expect(h.refresh).toHaveBeenCalled();
   });
 
-  it("⭐ criar em dólar (migration 9332): a moeda escolhida vai no corpo e dá nome ao campo de preço", async () => {
+  it("⭐ criar em real (migration 9332): a moeda escolhida vai no corpo e dá nome ao campo de preço", async () => {
     const u = userEvent.setup();
     render(<PlanosDaInstalacao planos={[]} />);
-    await u.selectOptions(screen.getByLabelText("Moeda"), "USD");
+    await u.selectOptions(screen.getByLabelText("Moeda"), "BRL");
     await u.type(screen.getByLabelText("Nome do plano"), "Pro");
-    await u.type(screen.getByLabelText("Preço (USD)"), "500");
+    await u.type(screen.getByLabelText("Preço (BRL)"), "500");
     await u.click(screen.getByRole("button", { name: "Salvar plano" }));
     await waitFor(() => expect(h.post).toHaveBeenCalledTimes(1));
-    expect(h.post.mock.calls[0]![1]).toMatchObject({ preco_cents: 50000, moeda: "USD" });
+    expect(h.post.mock.calls[0]![1]).toMatchObject({ preco_cents: 50000, moeda: "BRL" });
   });
 
-  it("preço abaixo de R$ 5 não chega à rota", async () => {
+  it("preço abaixo de 5 não chega à rota", async () => {
     const u = userEvent.setup();
     render(<PlanosDaInstalacao planos={[]} />);
     await preencher(u, "4,99");

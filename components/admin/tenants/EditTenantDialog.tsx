@@ -26,9 +26,9 @@ function valoresIniciais(o: TenantOrganization): TenantInput {
     legal_name: o.legal_name ?? "",
     cnpj: o.cnpj,
     country: o.country ?? "BR",
-    timezone: o.timezone ?? "America/Sao_Paulo",
-    locale: (o.locale ?? "pt-BR") as TenantInput["locale"],
-    currency: (o.currency ?? "BRL") as TenantInput["currency"],
+    timezone: o.timezone ?? "America/Guayaquil",
+    locale: (o.locale ?? "es") as TenantInput["locale"],
+    currency: (o.currency ?? "USD") as TenantInput["currency"],
     media_retention_days: o.media_retention_days ?? 180,
     // `true` é o padrão do banco (0557): ligado salvo quem desligou.
     media_retention_enforced: o.media_retention_enforced ?? true,

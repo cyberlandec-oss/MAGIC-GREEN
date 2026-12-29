@@ -6,7 +6,7 @@ import { cleanup, render, screen } from "@testing-library/react";
 import { Sidebar } from "@/components/shell/Sidebar";
 import { CLASSES_DE_COR, LogotipoDoProduto, SimboloDoProduto } from "@/components/branding/MarcaDoProduto";
 import type { ActiveOrg, AuthUser } from "@/lib/auth/types";
-import { DEFAULT_APP_NAME, marcaEhADoProduto, type Branding } from "@/lib/branding";
+import { NOME_DO_PROJETO_DE_ORIGEM, marcaEhADoProduto, type Branding } from "@/lib/branding";
 import { MarcaDaInstalacaoProvider } from "@/lib/branding/contexto";
 import { CORES_DA_MARCA } from "@/lib/branding/desenho";
 
@@ -48,7 +48,7 @@ const org = {
 let contexto: { user: AuthUser; activeOrg: ActiveOrg | null } = { user: usuario, activeOrg: org };
 vi.mock("@/hooks/auth/AuthProvider", () => ({ useAuth: () => contexto }));
 
-const PADRAO: Branding = { name: DEFAULT_APP_NAME, logoUrl: null, initial: "D" };
+const PADRAO: Branding = { name: NOME_DO_PROJETO_DE_ORIGEM, logoUrl: null, initial: "D" };
 
 function renderSidebar(marca: Branding, collapsed: boolean) {
   return render(
@@ -73,7 +73,7 @@ describe("marcaEhADoProduto", () => {
   });
 
   it("quem subiu logo já tem o dele", () => {
-    expect(marcaEhADoProduto({ name: DEFAULT_APP_NAME, logoUrl: "https://cdn.x/logo.png" })).toBe(
+    expect(marcaEhADoProduto({ name: NOME_DO_PROJETO_DE_ORIGEM, logoUrl: "https://cdn.x/logo.png" })).toBe(
       false,
     );
   });
@@ -82,18 +82,18 @@ describe("marcaEhADoProduto", () => {
 describe("o desenho na barra lateral", () => {
   it("aberta e sem marca própria, mostra o logotipo do produto (SVG, não <img>)", () => {
     renderSidebar(PADRAO, false);
-    const logotipo = screen.getByRole("img", { name: DEFAULT_APP_NAME });
+    const logotipo = screen.getByRole("img", { name: NOME_DO_PROJETO_DE_ORIGEM });
     expect(logotipo.tagName.toLowerCase()).toBe("svg");
     // O e2e `marca-logo.spec.ts` lê "barra sem <img>" como "sem logo do
     // revendedor"; um <img> do produto aqui faria a spec medir a coisa errada.
     expect(document.querySelector("img")).toBeNull();
     // Nem o nome em texto: o logotipo já o escreve.
-    expect(screen.queryByText(DEFAULT_APP_NAME)).toBeNull();
+    expect(screen.queryByText(NOME_DO_PROJETO_DE_ORIGEM)).toBeNull();
   });
 
   it("recolhida, mostra só o símbolo — e não a inicial em texto", () => {
     renderSidebar(PADRAO, true);
-    expect(screen.getByRole("img", { name: DEFAULT_APP_NAME }).tagName.toLowerCase()).toBe("svg");
+    expect(screen.getByRole("img", { name: NOME_DO_PROJETO_DE_ORIGEM }).tagName.toLowerCase()).toBe("svg");
     expect(screen.queryByText("D")).toBeNull();
   });
 

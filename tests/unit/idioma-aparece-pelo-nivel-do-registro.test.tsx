@@ -4,7 +4,7 @@ import { describe, expect, it, vi } from "vitest";
 import { ProfileForm } from "@/app/app/settings/profile/_form";
 import { TenantForm } from "@/app/app/settings/tenant/_form";
 import { IdiomaProvider } from "@/lib/i18n/IdiomaProvider";
-import { IDIOMAS, IDIOMA_PADRAO, normalizarIdioma, parseAcceptLanguage } from "@/lib/i18n/idiomas";
+import { IDIOMAS, IDIOMA_DO_CODIGO, IDIOMA_PADRAO, normalizarIdioma, parseAcceptLanguage } from "@/lib/i18n/idiomas";
 import {
   REGISTRO_DE_IDIOMAS,
   nivelApareceParaQuemUsa,
@@ -61,8 +61,9 @@ describe("o registro de idiomas", () => {
     expect(new Set(subtags).size).toBe(subtags.length);
   });
 
-  it("começa pelo padrão do produto", () => {
-    expect(REGISTRO_DE_IDIOMAS[0]?.codigo).toBe(IDIOMA_PADRAO);
+  it("começa pelo idioma do código, e o padrão do produto é completo", () => {
+    expect(REGISTRO_DE_IDIOMAS[0]?.codigo).toBe(IDIOMA_DO_CODIGO);
+    expect(REGISTRO_DE_IDIOMAS.find((i) => i.codigo === IDIOMA_PADRAO)?.nivel).toBe("completo");
   });
 
   it("o português e o espanhol são `completo` — nada neles afrouxa", () => {

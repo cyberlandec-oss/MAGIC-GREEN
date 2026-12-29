@@ -7,7 +7,7 @@ import { describe, expect, it } from "vitest";
 import { IdiomaProvider, useT } from "@/lib/i18n/IdiomaProvider";
 import { diaMesAno, localeDeData, tagDeIdioma } from "@/lib/i18n/datas";
 import { DICIONARIO, traduzir } from "@/lib/i18n/dicionario";
-import { IDIOMA_PADRAO, IDIOMAS, normalizarIdioma, parseAcceptLanguage } from "@/lib/i18n/idiomas";
+import { IDIOMAS, normalizarIdioma, parseAcceptLanguage } from "@/lib/i18n/idiomas";
 import {
   IDIOMAS_VISIVEIS,
   REGISTRO_DE_IDIOMAS,
@@ -118,11 +118,11 @@ describe("a interface responde ao pt-PT", () => {
     expect(screen.getByText("Telemóvel")).toBeTruthy();
   });
 
-  it("e continua em português do Brasil sob o provider padrão", () => {
+  it("e continua em português do Brasil sob o provider em pt-BR", () => {
     // A oposição é a prova de que o texto NÃO mudou de lugar: a mesma chave tem
     // duas saídas, e quem não escolheu nada vê o que sempre viu.
     render(
-      <IdiomaProvider locale={IDIOMA_PADRAO}>
+      <IdiomaProvider locale="pt-BR">
         <Rotulo />
       </IdiomaProvider>,
     );

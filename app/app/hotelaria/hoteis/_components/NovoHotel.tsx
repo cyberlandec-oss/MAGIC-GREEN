@@ -25,7 +25,7 @@ interface Criado {
 export function NovoHotel() {
   const t = useT();
   const [nome, setNome] = useState("");
-  const [fuso, setFuso] = useState("America/Sao_Paulo");
+  const [fuso, setFuso] = useState("America/Guayaquil");
   const [numero, setNumero] = useState<string | null>(null);
   const [salvando, setSalvando] = useState(false);
   const [erro, setErro] = useState<string | null>(null);

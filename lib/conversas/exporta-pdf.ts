@@ -67,7 +67,7 @@ import { marcaDaOrganizacaoParaPdf, type MarcaDaOrganizacaoParaPdf } from "@/lib
 export const LIMITE_DE_MENSAGENS = 500;
 
 /** O fuso quando a organização não declarou o dele. */
-const FUSO_PADRAO = "America/Sao_Paulo";
+const FUSO_PADRAO = "America/Guayaquil";
 
 /** O que a rota lê de `messages` — colunas que a autoria e o tempo precisam. */
 export const COLUNAS_DA_MENSAGEM =

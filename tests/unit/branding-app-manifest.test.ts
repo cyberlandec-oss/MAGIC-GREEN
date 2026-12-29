@@ -9,7 +9,7 @@ vi.mock("@/lib/branding/instalacao", () => ({ marcaDaInstalacao: mocks.linha }))
 import manifest, { dynamic } from "@/app/manifest";
 import { NAV_CATALOG } from "@/lib/navigation/catalogo";
 beforeEach(() => {
-  mocks.lingua.valor = null;
+  mocks.lingua.valor = "pt-BR";
   mocks.marca.mockResolvedValue({ nome: "Central" });
   mocks.linha.mockResolvedValue(null);
 });

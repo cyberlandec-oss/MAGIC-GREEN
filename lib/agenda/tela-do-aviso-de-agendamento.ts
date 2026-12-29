@@ -176,5 +176,5 @@ async function lerEntregas(db: SupabaseClient, orgId: string): Promise<EntregaDe
 
 async function lerFuso(db: SupabaseClient, orgId: string): Promise<string> {
   const { data } = await db.from("organizations").select("timezone").eq("id", orgId).maybeSingle();
-  return (data as { timezone?: string | null } | null)?.timezone || "America/Sao_Paulo";
+  return (data as { timezone?: string | null } | null)?.timezone || "America/Guayaquil";
 }

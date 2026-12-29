@@ -14,8 +14,8 @@
  * ─── A regra ───────────────────────────────────────────────────────────────
  *
  * O idioma é o da tela em que a pessoa se cadastrou (o que ela leu e aceitou),
- * com o `Accept-Language` como segunda pista. Em `pt-BR`, NADA muda: a empresa
- * nasce com os defaults da coluna, exatamente como antes. Fora do `pt-BR`, o
+ * com o `Accept-Language` como segunda pista. Em `pt-BR` a empresa nasce com o
+ * fuso e a moeda do Brasil, gravados por extenso. Fora do `pt-BR`, o
  * país sai do fuso do NAVEGADOR (o sinal mais fiel de onde a pessoa está) e, na
  * falta dele, da região do `Accept-Language` (`es-MX` → `MX`); do país saem o
  * fuso padrão e a moeda.
@@ -127,8 +127,9 @@ export function perfilDaEmpresaNova(pistas: PistasDoCadastro): PerfilDaEmpresaNo
   const daTela = pistasParaGuardar({ idioma: pistas.idioma }).idioma ?? null;
   const locale = normalizarIdioma(daTela ?? parseAcceptLanguage(pistas.acceptLanguage));
 
-  // Em pt-BR a empresa nasce como sempre nasceu: só o idioma, que é o default.
-  if (locale === "pt-BR") return { locale };
+  // Em pt-BR a empresa nasce no Brasil, por extenso: os defaults da coluna são
+  // os do Equador (migration 9824) e dariam dólar a quem se cadastrou em real.
+  if (locale === "pt-BR") return { locale, timezone: "America/Sao_Paulo", currency: "BRL" };
 
   const fusoBruto = pistas.fuso?.trim() ?? "";
   // Só um fuso que as telas de configuração conseguem MOSTRAR: fora da lista, o

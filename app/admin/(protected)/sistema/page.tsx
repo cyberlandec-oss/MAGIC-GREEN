@@ -45,7 +45,7 @@ export const dynamic = "force-dynamic";
 function instanteLegivel(iso: string | null, tag: string): string | null {
   if (!iso) return null;
   return new Date(iso).toLocaleString(tag, {
-    timeZone: "America/Sao_Paulo",
+    timeZone: "America/Guayaquil",
     dateStyle: "short",
     timeStyle: "short",
   });

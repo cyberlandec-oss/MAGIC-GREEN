@@ -96,7 +96,7 @@ export function criarAgendaDoTurno(args: {
     compromissosLidos,
     paraOEnvio: () => ({
       ativo: args.ativo,
-      fuso: fuso ?? 'America/Sao_Paulo',
+      fuso: fuso ?? 'America/Guayaquil',
       livres: [...livres],
       doContato: [...doContato, ...marcados],
       marcouNesteTurno: marcou,

@@ -198,7 +198,7 @@ export function portaSupabase(admin: SB): PortaDoEncaixe {
         startsAt,
         endsAt,
         ownerUserId: typeof linha.owner_user_id === "string" ? linha.owner_user_id : null,
-        timeZone: typeof linha.time_zone === "string" ? linha.time_zone : "America/Sao_Paulo",
+        timeZone: typeof linha.time_zone === "string" ? linha.time_zone : "America/Guayaquil",
       };
     },
 
@@ -428,7 +428,7 @@ async function ofertaComCompromisso(
     startsAt,
     endsAt,
     ownerUserId: typeof compromisso.owner_user_id === "string" ? compromisso.owner_user_id : null,
-    timeZone: typeof compromisso.time_zone === "string" ? compromisso.time_zone : "America/Sao_Paulo",
+    timeZone: typeof compromisso.time_zone === "string" ? compromisso.time_zone : "America/Guayaquil",
   };
 }
 

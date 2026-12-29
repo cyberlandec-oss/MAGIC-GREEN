@@ -7,13 +7,13 @@ import { cleanup, fireEvent, render, screen } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 import { PedidoDeEstrela } from "@/components/branding/PedidoDeEstrela";
-import { DEFAULT_APP_NAME, enderecoDoPedidoDeEstrela } from "@/lib/branding";
+import { NOME_DO_PROJETO_DE_ORIGEM, enderecoDoPedidoDeEstrela } from "@/lib/branding";
 
 vi.mock("@/hooks/i18n/useT", () => ({ useT: () => (texto: string) => texto }));
 
-const PRODUTO = { name: DEFAULT_APP_NAME, logoUrl: null };
+const PRODUTO = { name: NOME_DO_PROJETO_DE_ORIGEM, logoUrl: null };
 const NOME_DO_REVENDEDOR = { name: "Acme CRM", logoUrl: null };
-const LOGO_DO_REVENDEDOR = { name: DEFAULT_APP_NAME, logoUrl: "https://cdn.acme.test/logo.png" };
+const LOGO_DO_REVENDEDOR = { name: NOME_DO_PROJETO_DE_ORIGEM, logoUrl: "https://cdn.acme.test/logo.png" };
 
 describe("quem vê o pedido de estrela", () => {
   it("o dono da instalação, com a marca do produto na instalação e na organização", () => {

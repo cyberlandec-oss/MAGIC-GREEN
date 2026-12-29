@@ -255,7 +255,7 @@ export const PACING_DEFAULTS: PacingKnobs = {
   // forma de knob — as invariantes comparam o objeto inteiro.
   horarioPorDia: null,
 
-  timezone: 'America/Sao_Paulo',
+  timezone: 'America/Guayaquil',
   // Desligado: o teto do dia mede todo disparo (abordagem + follow-up de quem já
   // foi abordado), como sempre mediu. Ligar é decisão do dono do canal, um por um.
   tetoSoAbordagem: false,

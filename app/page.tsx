@@ -84,6 +84,9 @@ export default async function HomePage() {
           <Link href="/legal/terms" className="underline underline-offset-2">
             {t("Termos de Uso")}
           </Link>
+          <Link href="/legal/licenses" className="underline underline-offset-2">
+            {t("Licenças de terceiros")}
+          </Link>
         </nav>
       </footer>
     </div>

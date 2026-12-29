@@ -7,10 +7,19 @@
  * shows a "configure env" card. Once Rafael drops in real keys, the integration
  * activates without code changes.
  */
+import { DEFAULT_APP_NAME } from "@/lib/branding";
+import { env } from "@/lib/env";
 
 export const NUVEMSHOP_AUTH_BASE = "https://www.tiendanube.com";
 export const NUVEMSHOP_API_BASE = "https://api.tiendanube.com/v1";
-export const APP_USER_AGENT = "DeskcommCRM (rafael@maudibrasil.com.br)";
+/**
+ * A Nuvemshop/Tiendanube pede no `User-Agent` o nome do app e um contato: vai o
+ * endereço público desta instalação. Lido por chamada e sem banco: uma leitura
+ * antes de cada pedido furaria os prazos do cliente da API.
+ */
+export function userAgentDoApp(): string {
+  return `${DEFAULT_APP_NAME} (${env.NEXT_PUBLIC_APP_URL})`;
+}
 
 export interface NuvemshopConfig {
   appId: string;
