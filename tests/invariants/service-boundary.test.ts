@@ -1,7 +1,7 @@
 import { registrarRespostaDeCasoObsoleto } from "@/lib/atendimento/aviso-caso-obsoleto";
 import { randomUUID } from "node:crypto";
 import pg from "pg";
-import { afterAll, beforeAll, describe, expect, it } from "vitest";
+import { afterAll, beforeAll, describe, expect, it, vi } from "vitest";
 import { latestCheckpoint } from "@/lib/agent-engine/agent/inbound-turn";
 import { getLeadContext } from "@/lib/agent-engine/edge/crm/get-lead-context";
 import type { JobRow } from "@/lib/agent-engine/queue/queue";
@@ -11,6 +11,11 @@ import {
   requireCurrentServiceBoundary,
   withServiceJob,
 } from "@/lib/atendimento/fronteira-server";
+
+import "@/tests/helpers/mercado-brasil-no-banco";
+
+// Textos em português e relógio de São Paulo: a fixture não declara idioma nem fuso.
+vi.mock("@/lib/padroes-do-produto", () => import("@/tests/helpers/mercado-brasil"));
 
 const pool = new pg.Pool({
   connectionString: `postgresql://postgres:postgres@127.0.0.1:${process.env.TEST_DB_PORT ?? 54329}/postgres`,

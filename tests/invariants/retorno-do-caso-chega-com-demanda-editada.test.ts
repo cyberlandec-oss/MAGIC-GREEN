@@ -53,6 +53,11 @@
 import pg from "pg";
 import { afterAll, beforeAll, beforeEach, describe, expect, it, vi } from "vitest";
 
+import "@/tests/helpers/mercado-brasil-no-banco";
+
+// Textos em português e relógio de São Paulo: a fixture não declara idioma nem fuso.
+vi.mock("@/lib/padroes-do-produto", () => import("@/tests/helpers/mercado-brasil"));
+
 // O caminho do turno importa `lib/supabase/admin` transitivamente; aqui o banco
 // é o `pg.Pool` do harness, então o cliente administrativo nunca é usado.
 vi.mock("@/lib/supabase/admin", () => ({ createAdminClient: vi.fn() }));

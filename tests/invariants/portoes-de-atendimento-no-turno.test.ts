@@ -13,6 +13,11 @@ import type * as Fronteira from "@/lib/atendimento/fronteira-server";
 import type { LogFields, Logger } from "@/lib/agent-engine/obs/logger";
 import type { ChannelSendResult } from "@/lib/agent-engine/channel-adapter";
 
+import "@/tests/helpers/mercado-brasil-no-banco";
+
+// Textos em português e relógio de São Paulo: a fixture não declara idioma nem fuso.
+vi.mock("@/lib/padroes-do-produto", () => import("@/tests/helpers/mercado-brasil"));
+
 /**
  * O AGENTE ATENDE ESTA MENSAGEM, AGORA? — o que o turno pergunta antes de chamar
  * o modelo. Primeiro as duas detecções sobre o que o cliente escreveu: "quero uma

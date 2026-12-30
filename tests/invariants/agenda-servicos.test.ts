@@ -1,9 +1,14 @@
 import { randomUUID } from "node:crypto";
 import pg from "pg";
-import { afterAll, beforeAll, describe, expect, it } from "vitest";
+import { afterAll, beforeAll, describe, expect, it, vi } from "vitest";
 import { carregarContextoDoAtendimento, projetarContextoDoAtendimento } from "@/lib/agent-engine/agent/contexto-do-atendimento";
 import { pacoteFactualDaRevisao } from "@/lib/agent-engine/guardrails/promise/contrato-contexto";
 import { reciboDoServico } from "@/lib/agenda/servicos/escrita";
+
+import "@/tests/helpers/mercado-brasil-no-banco";
+
+// Textos em português e relógio de São Paulo: a fixture não declara idioma nem fuso.
+vi.mock("@/lib/padroes-do-produto", () => import("@/tests/helpers/mercado-brasil"));
 
 // Nova cobertura T1–T8 do contrato de serviços; nenhuma lei congelada é alterada.
 // Próxima terça-feira: a reserva usa o relógio real do banco, não uma data que vence no CI.

@@ -22,7 +22,7 @@
  *     heartbeat reescrevia a sessão e logava "sessão pareada" de novo.
  */
 import pg from "pg";
-import { afterAll, beforeAll, describe, expect, it } from "vitest";
+import { afterAll, beforeAll, describe, expect, it, vi } from "vitest";
 
 import { despacharEventoWacalls } from "@/lib/wacalls/events-bridge";
 import type { WacallsSessionMap } from "@/lib/wacalls/events-bridge";
@@ -36,6 +36,11 @@ import {
   seedGov,
   sql,
 } from "./gov-helpers";
+
+import "@/tests/helpers/mercado-brasil-no-banco";
+
+// Textos em português e relógio de São Paulo: a fixture não declara idioma nem fuso.
+vi.mock("@/lib/padroes-do-produto", () => import("@/tests/helpers/mercado-brasil"));
 
 /** Fixtures próprias: este arquivo mexe em `bot_silenced_until` e em `channel_sessions`. */
 const VOZ_SESSAO = "cccccccc-2222-4000-8000-0000000000v1".replace("v", "a");

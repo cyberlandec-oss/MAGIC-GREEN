@@ -750,9 +750,9 @@ describe("o atraso mostrado em /admin/extensoes (9446)", () => {
     // O fuso vem da organização de cada linha — é ele que faz o "lido em" sair na hora de quem opera.
     await query("update public.organizations set timezone = 'America/Manaus' where id = $1", [orgB]);
     const comFuso = await atraso(inst);
-    expect(comFuso.find((l) => l.rotulo === rotuloDe(orgA))?.fuso).toBe("America/Sao_Paulo");
+    expect(comFuso.find((l) => l.rotulo === rotuloDe(orgA))?.fuso).toBe("America/Guayaquil");
     expect(comFuso.find((l) => l.rotulo === rotuloDe(orgB))?.fuso).toBe("America/Manaus");
-    await query("update public.organizations set timezone = 'America/Sao_Paulo' where id = $1", [orgB]);
+    await query("update public.organizations set timezone = 'America/Guayaquil' where id = $1", [orgB]);
 
     // Nada que identifique a organização sai da função.
     expect(JSON.stringify(linhas)).not.toContain(orgA);

@@ -79,9 +79,9 @@ beforeAll(() => {
 });
 
 describe("o tipo de agendamento segue o fuso da empresa", () => {
-  it("caso 1: org nasce sem fuso (São Paulo); os 3 tipos estão em SP; update para Manaus passa os 3 a Manaus", () => {
-    // sem a migration: tipos semeados ficam em São Paulo para sempre
-    expect(fusos(ORG_SEM_FUSO)).toEqual(["America/Sao_Paulo", "America/Sao_Paulo", "America/Sao_Paulo"]);
+  it("caso 1: org nasce sem fuso (o padrão, Guayaquil); os 3 tipos estão nele; update para Manaus passa os 3 a Manaus", () => {
+    // sem a migration: tipos semeados ficam no padrão para sempre
+    expect(fusos(ORG_SEM_FUSO)).toEqual(["America/Guayaquil", "America/Guayaquil", "America/Guayaquil"]);
     sql(`update public.organizations set timezone = 'America/Manaus' where id = '${ORG_SEM_FUSO}'`);
     // sem a migration: não há gatilho de propagação, os 3 continuam em São Paulo
     expect(fusos(ORG_SEM_FUSO)).toEqual(["America/Manaus", "America/Manaus", "America/Manaus"]);

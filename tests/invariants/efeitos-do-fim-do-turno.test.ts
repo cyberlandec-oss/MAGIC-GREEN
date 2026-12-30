@@ -12,6 +12,11 @@ import type * as Modulos from "@/lib/instalacao/modulos";
 import type * as Fronteira from "@/lib/atendimento/fronteira-server";
 import type { ChannelSendResult } from "@/lib/agent-engine/channel-adapter";
 
+import "@/tests/helpers/mercado-brasil-no-banco";
+
+// Textos em português e relógio de São Paulo: a fixture não declara idioma nem fuso.
+vi.mock("@/lib/padroes-do-produto", () => import("@/tests/helpers/mercado-brasil"));
+
 /**
  * OS EFEITOS PERSISTENTES DO FIM DO TURNO, pelo handler real e pelo banco real.
  *

@@ -36,12 +36,17 @@
  */
 import { createClient } from "@supabase/supabase-js";
 import pg from "pg";
-import { afterAll, beforeAll, beforeEach, describe, expect, it } from "vitest";
+import { afterAll, beforeAll, beforeEach, describe, expect, it, vi } from "vitest";
 
 import { createOperatorTurnHandler } from "@/lib/agent-engine/agent/operator-turn";
 import type { InboundTurnDeps } from "@/lib/agent-engine/agent/inbound-turn";
 import type { JobRow } from "@/lib/agent-engine/queue/queue";
 import type { Logger } from "@/lib/agent-engine/obs/logger";
+
+import "@/tests/helpers/mercado-brasil-no-banco";
+
+// Textos em português e relógio de São Paulo: a fixture não declara idioma nem fuso.
+vi.mock("@/lib/padroes-do-produto", () => import("@/tests/helpers/mercado-brasil"));
 
 const container = process.env.TEST_DB_CONTAINER;
 if (!container) {

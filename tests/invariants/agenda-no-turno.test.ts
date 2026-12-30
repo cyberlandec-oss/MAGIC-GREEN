@@ -111,6 +111,7 @@ const as = (hora: number, desvio = 3): string => new Date(Date.UTC(2099, 8, 8, h
 const SAO_PAULO = "America/Sao_Paulo";
 const MANAUS = "America/Manaus";
 const DE_MANAUS = 4;
+const DE_GUAYAQUIL = 5;
 
 type Modules = {
   createInboundTurnHandler: typeof InboundTurn.createInboundTurnHandler;
@@ -573,8 +574,8 @@ describe("o fuso em que o texto é lido", () => {
     expect(envios).toEqual([SEM_FONTE, "saiu"]);
   });
 
-  it("sem fuso nenhum, é o de São Paulo", async () => {
-    agenda = [livres([as(9)], "")];
+  it("sem fuso nenhum, é o padrão do produto", async () => {
+    agenda = [livres([as(9, DE_GUAYAQUIL)], "")];
     await responder([[CONSULTA], [envia(oferecer("9h"))]]);
     expect(envios).toEqual(["saiu"]);
   });

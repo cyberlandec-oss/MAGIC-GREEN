@@ -31,6 +31,11 @@ import { afterAll, beforeAll, expect, it, vi } from "vitest";
 import { meetPgSupabase } from "../support/meet-pg-supabase";
 import { ehVistoAzul } from "../support/waha-visto-azul";
 import { createAdminClient } from "@/lib/supabase/admin";
+
+import "@/tests/helpers/mercado-brasil-no-banco";
+
+// Textos em português e relógio de São Paulo: a fixture não declara idioma nem fuso.
+vi.mock("@/lib/padroes-do-produto", () => import("@/tests/helpers/mercado-brasil"));
 vi.mock("@/lib/supabase/admin", () => ({ createAdminClient: vi.fn() }));
 import { criarOrigemDeFollowup } from "./followup-service-origin";
 import { seedGov, GOV_AGENT_A } from "./gov-helpers";
