@@ -1,5 +1,8 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
+// Textos em português e relógio de São Paulo: a fixture não declara idioma nem fuso.
+vi.mock("@/lib/padroes-do-produto", () => import("@/tests/helpers/mercado-brasil"));
+
 /**
  * A passagem com DADOS COLETADOS — o caminho sem ferramenta do modelo.
  *

@@ -93,7 +93,7 @@ describe("primeiroInstanteNoHorario — a conta do calendário", () => {
   it("fuso inútil cai no padrão do produto, como o resto do follow-up", () => {
     const sexta21h = new Date("2026-10-31T00:00:00.000Z");
     expect(primeiroInstanteNoHorario(sexta21h, janelaDaEspera(COMERCIAL, "Marte/Olimpo"))).toEqual(
-      primeiroInstanteNoHorario(sexta21h, janelaDaEspera(COMERCIAL, SP)),
+      primeiroInstanteNoHorario(sexta21h, janelaDaEspera(COMERCIAL, "America/Guayaquil")),
     );
   });
 

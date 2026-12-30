@@ -1,5 +1,5 @@
 // lib/propostas/aviso-de-revisao.test.ts
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 
 import {
   EVENTO_PROPOSTA_PRONTA_PARA_REVISAO,
@@ -7,6 +7,9 @@ import {
   resolverAvisoDeRevisaoSeProntaOuEncerrada,
   tituloDoAviso,
 } from "./aviso-de-revisao";
+
+// Textos em português e relógio de São Paulo: a fixture não declara idioma nem fuso.
+vi.mock("@/lib/padroes-do-produto", () => import("@/tests/helpers/mercado-brasil"));
 
 interface Opts {
   avisoAbertoExistente?: boolean;

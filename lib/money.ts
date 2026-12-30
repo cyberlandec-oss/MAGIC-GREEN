@@ -1,3 +1,5 @@
+import { PADROES_DO_PRODUTO } from "@/lib/padroes-do-produto";
+
 /**
  * Conversão de valor digitado (na moeda da ORGANIZAÇÃO) para centavos.
  *
@@ -489,7 +491,7 @@ export function formatSomaPorMoeda(
  * entrar, porque servir é o conjunto das três coisas acima: `formatCents(24990,
  * "AOA")` → `"249,90 Kz"` (o `formatadorDa` maximiza `und-AO` para `pt-AO`) e
  * `maximumFractionDigits` responde 2, então a régua de centavos vale. Entrar na
- * lista NÃO muda o padrão de ninguém — `MOEDA_PADRAO` continua `BRL`, e é isso
+ * lista NÃO muda o padrão de ninguém — `MOEDA_PADRAO` continua a mesma, e é isso
  * que o `default` da coluna grava em quem não escolheu.
  *
  * `EUR` entrou pelo mesmo motivo, para quem opera em Portugal e no resto da
@@ -514,7 +516,7 @@ export const MOEDAS_SERVIDAS = ["AOA", "BRL", "EUR", "MXN", "PEN", "USD"] as con
 export type MoedaServida = (typeof MOEDAS_SERVIDAS)[number];
 
 /** O que o `default` da coluna grava quando ninguém escolheu. */
-export const MOEDA_PADRAO: MoedaServida = "USD";
+export const MOEDA_PADRAO: MoedaServida = PADROES_DO_PRODUTO.moeda;
 
 /**
  * A moeda guardada, se o produto souber servi-la — senão, o padrão.

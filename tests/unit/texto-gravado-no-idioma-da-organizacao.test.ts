@@ -203,9 +203,9 @@ function clienteComLocale(resposta: () => Promise<unknown>) {
   };
 }
 
-describe("idiomaDoAviso — nunca lança, cai em pt-BR", () => {
+describe("idiomaDoAviso — nunca lança, cai em es", () => {
   it("lê o locale da organização", async () => {
-    expect(await idiomaDoAviso(clienteComLocale(async () => ({ data: { locale: "es" } })), ORG)).toBe("es");
+    expect(await idiomaDoAviso(clienteComLocale(async () => ({ data: { locale: "pt-BR" } })), ORG)).toBe("pt-BR");
   });
 
   it.each([
@@ -218,17 +218,17 @@ describe("idiomaDoAviso — nunca lança, cai em pt-BR", () => {
         throw new Error("banco fora");
       },
     ],
-  ])("%s → pt-BR", async (_caso, resposta) => {
-    await expect(idiomaDoAviso(clienteComLocale(resposta), ORG)).resolves.toBe("pt-BR");
+  ])("%s → es", async (_caso, resposta) => {
+    await expect(idiomaDoAviso(clienteComLocale(resposta), ORG)).resolves.toBe("es");
   });
 
-  it("sem organização → pt-BR, sem ler nada", async () => {
+  it("sem organização → es, sem ler nada", async () => {
     let leu = false;
     const cliente = clienteComLocale(async () => {
       leu = true;
-      return { data: { locale: "es" } };
+      return { data: { locale: "pt-BR" } };
     });
-    expect(await idiomaDoAviso(cliente, null)).toBe("pt-BR");
+    expect(await idiomaDoAviso(cliente, null)).toBe("es");
     expect(leu).toBe(false);
   });
 });

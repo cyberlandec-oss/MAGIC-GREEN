@@ -9,6 +9,9 @@ import { resolverNegocioDosAvisos } from "@/lib/ai/inbox-negocio";
 import { venceReativacoes } from "@/lib/leads/reactivation";
 import { useAgentInbox, useResolveAllInboxItems, useUpdateInboxItem, type AgentInboxItem } from "@/hooks/ai/useAgentInbox";
 
+// Textos em português e relógio de São Paulo: a fixture não declara idioma nem fuso.
+vi.mock("@/lib/padroes-do-produto", () => import("@/tests/helpers/mercado-brasil"));
+
 /**
  * O aviso de negócio parado, do PRODUTOR à TELA (issue #5238, ponto de LGPD).
  *

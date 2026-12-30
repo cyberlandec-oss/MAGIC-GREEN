@@ -13,6 +13,9 @@
 import { NextRequest } from "next/server";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
+// Textos em português e relógio de São Paulo: a fixture não declara idioma nem fuso.
+vi.mock("@/lib/padroes-do-produto", () => import("@/tests/helpers/mercado-brasil"));
+
 vi.mock("@/lib/env", () => ({ env: { INTERNAL_SECRET: "segredo", INTERNAL_CRON_SECRET: "" } }));
 vi.mock("@/lib/audit", () => ({ audit: vi.fn(async () => undefined) }));
 vi.mock("@/lib/supabase/admin", () => ({ createAdminClient: vi.fn() }));

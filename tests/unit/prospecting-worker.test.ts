@@ -16,6 +16,8 @@ const mocks = vi.hoisted(() => ({
   prepare: vi.fn(),
   preparo: vi.fn(),
 }));
+// Textos em português: a fixture não declara idioma.
+vi.mock("@/lib/padroes-do-produto", () => import("@/tests/helpers/mercado-brasil"));
 vi.mock("@/app/api/v1/messages/_handler", () => ({ sendMessageHandler: mocks.send }));
 vi.mock("@/lib/audit", () => ({ audit: mocks.audit }));
 vi.mock("@/lib/agent-engine/agent/abordagem-de-formulario", () => ({

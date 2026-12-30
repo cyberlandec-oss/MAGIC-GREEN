@@ -1,6 +1,9 @@
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import { configuracaoPadrao } from "./exemplos";
 import { dentroDaJanela } from "./janela";
+
+// Textos em português e relógio de São Paulo: a fixture não declara idioma nem fuso.
+vi.mock("@/lib/padroes-do-produto", () => import("@/tests/helpers/mercado-brasil"));
 describe("janela no fuso da cadência", () => {
   it("respeita abertura inclusiva e fechamento exclusivo em São Paulo", () => {
     const c = configuracaoPadrao();

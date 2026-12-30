@@ -21,7 +21,7 @@
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 
 import {
   CHANNEL_PROVIDER_SOCIAL,
@@ -33,6 +33,9 @@ import { canalAceitaTextoLivreAgora } from "@/lib/channels/janela";
 
 import { decidirRemetenteDoLembrete } from "@/lib/agenda/remetente-do-lembrete";
 import { degrausPendentes, estaNaHora, montarLembrete } from "./route";
+
+// Textos em português e relógio de São Paulo: a fixture não declara idioma nem fuso.
+vi.mock("@/lib/padroes-do-produto", () => import("@/tests/helpers/mercado-brasil"));
 
 const MIN = 60_000;
 

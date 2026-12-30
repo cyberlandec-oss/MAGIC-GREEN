@@ -141,7 +141,7 @@ describe("os fusos OFERECIDOS — a lista, não o padrão", () => {
     expect(semEntrada).toEqual([]);
   });
 
-  it("e o padrão de quem não escolheu segue sendo São Paulo", () => {
-    expect(FUSO_PADRAO).toBe("America/Sao_Paulo");
+  it("e o padrão de quem não escolheu é o do Equador", () => {
+    expect(FUSO_PADRAO).toBe("America/Guayaquil");
   });
 });

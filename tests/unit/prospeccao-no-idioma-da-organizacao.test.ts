@@ -47,10 +47,10 @@ describe("idiomaDaOrganizacao", () => {
     ["es", "es"],
     ["es-MX", "es"],
     ["pt-BR", "pt-BR"],
-    [null, "pt-BR"],
-    [undefined, "pt-BR"],
+    [null, "es"],
+    [undefined, "es"],
     ["fr-FR", "fr"],
-    ["de-DE", "pt-BR"],
+    ["de-DE", "es"],
   ])("locale %s → %s", async (locale, esperado) => {
     expect(await idiomaDaOrganizacao(db(locale as string | null | undefined) as never, ORG)).toBe(esperado);
   });
@@ -86,7 +86,8 @@ describe("createSearch leva o idioma da organização até a busca", () => {
   }
   it.each([
     ["es", "es", false],
-    [null, "pt-BR", true],
+    [null, "es", false],
+    ["pt-BR", "pt-BR", true],
   ])("locale %s → language %s (país Brasil: %s)", async (locale, language, comPais) => {
     const db = fakeDb(locale);
     await createSearch(db.pool as never, {} as never, ORG, "77777777-7777-4777-8777-777777777777", BUSCA);

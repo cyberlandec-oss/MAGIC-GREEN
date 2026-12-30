@@ -2,6 +2,9 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 import type * as ModuloDeTranscricao from "@/lib/messaging/media/transcription";
 
+// Textos em português e relógio de São Paulo: a fixture não declara idioma nem fuso.
+vi.mock("@/lib/padroes-do-produto", () => import("@/tests/helpers/mercado-brasil"));
+
 /**
  * Issue #855 — o worker de mídia ignorava a `base_url` do binding de visão.
  *

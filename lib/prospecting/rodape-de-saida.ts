@@ -1,3 +1,4 @@
+import { PADROES_DO_PRODUTO } from "@/lib/padroes-do-produto";
 import { PALAVRAS_DE_OPT_OUT, normalizarTexto } from "@/lib/opt-out/deteccao";
 
 /**
@@ -54,9 +55,9 @@ const TEXTO_POR_IDIOMA: Record<string, (palavra: string) => string> = {
 
 function raiz(locale: string | null | undefined): string {
   const r = (locale ?? "").toLowerCase().split(/[-_]/)[0] ?? "";
-  // Idioma desconhecido cai em português — o padrão do produto — em vez de
+  // Idioma desconhecido cai no padrão do produto em vez de
   // ficar sem rodapé. Não oferecer saída é o defeito que este módulo conserta.
-  return r in TEXTO_POR_IDIOMA ? r : "pt";
+  return r in TEXTO_POR_IDIOMA ? r : (PADROES_DO_PRODUTO.idioma.split("-")[0] ?? "");
 }
 
 /**

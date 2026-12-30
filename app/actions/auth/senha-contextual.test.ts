@@ -10,6 +10,9 @@ import { signInviteToken } from "@/lib/auth/invite-token";
 import { MENSAGEM_DA_SENHA_CONTEXTUAL } from "@/lib/auth/senha-contextual";
 import { traduzir } from "@/lib/i18n/dicionario";
 
+// Textos em português e relógio de São Paulo: a fixture não declara idioma nem fuso.
+vi.mock("@/lib/padroes-do-produto", () => import("@/tests/helpers/mercado-brasil"));
+
 const h = vi.hoisted(() => ({
   marcaDaSaida: vi.fn(),
   signUp: vi.fn(),

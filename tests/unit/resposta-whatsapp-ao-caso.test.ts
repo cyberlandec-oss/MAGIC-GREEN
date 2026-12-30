@@ -7,6 +7,9 @@ import {
 import { limparCacheDoNumeroInterno } from "@/lib/escalacao/numero-interno-de-aviso";
 import { identidadeDoRemetente, parseChatId, type WahaPayload } from "@/lib/waha/ingest";
 
+// Textos em português e relógio de São Paulo: a fixture não declara idioma nem fuso.
+vi.mock("@/lib/padroes-do-produto", () => import("@/tests/helpers/mercado-brasil"));
+
 const ORG = "11111111-1111-4111-8111-111111111111";
 const SESSION = "22222222-2222-4222-8222-222222222222";
 const SESSAO_DE_VENDAS = "33333333-3333-4333-8333-333333333333";

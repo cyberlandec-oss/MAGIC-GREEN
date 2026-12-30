@@ -32,6 +32,9 @@ import {
   TITULO_TETO_DO_PLANO,
 } from "@/lib/agent-engine/edge/llm/orcamento";
 
+// Textos em português e relógio de São Paulo: a fixture não declara idioma nem fuso.
+vi.mock("@/lib/padroes-do-produto", () => import("@/tests/helpers/mercado-brasil"));
+
 // Credencial BYOK dublê: sem a chave de cifra no ambiente de teste, a
 // decifragem real lançaria antes de o gate rodar.
 vi.mock("@/lib/crypto/aes_gcm", async (original) => ({

@@ -1,9 +1,12 @@
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 
 import fixture from "@/tests/fixtures/convites-2649-html-main.json";
 import type { MarcaDeSaida } from "@/lib/branding/saida";
 import { montarTemplateDeAcesso, type ModeloDeAcesso } from "@/lib/email/templates/acesso-gotrue";
 import { buildInviteEmail } from "@/lib/email/templates/invite";
+
+// Textos em português e relógio de São Paulo: a fixture não declara idioma nem fuso.
+vi.mock("@/lib/padroes-do-produto", () => import("@/tests/helpers/mercado-brasil"));
 
 // O fixture anterior ao redesign continua prendendo conteúdo, URLs, assunto e
 // texto puro. A moldura pode evoluir sem mudar o contrato de acesso ou convite.

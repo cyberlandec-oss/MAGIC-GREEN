@@ -27,9 +27,9 @@ describe("parseReaisToCents", () => {
     expect(parseReaisToCents("1.234.567,89")).toBe(123456789);
   });
 
-  it("trata ponto seguido de 3 dígitos como milhar", () => {
-    expect(parseReaisToCents("1.234")).toBe(123400);
-    expect(parseReaisToCents("1.234.567")).toBe(123456700);
+  it("no real, trata ponto seguido de 3 dígitos como milhar", () => {
+    expect(parseReaisToCents("1.234", "BRL")).toBe(123400);
+    expect(parseReaisToCents("1.234.567", "BRL")).toBe(123456700);
   });
 
   it("aceita o formato en quando o último separador é o ponto", () => {
@@ -126,11 +126,12 @@ describe("parseReaisToCents — o separador vem da MOEDA da organização (#3331
     expect(parseReaisToCents("1,300", "BRL")).toBe(130);
   });
 
-  it("sem moeda, a régua é a de sempre (o padrão é o real)", () => {
-    expect(parseReaisToCents("1.234")).toBe(123400);
+  it("sem moeda, a régua é a do padrão (o dólar)", () => {
+    expect(parseReaisToCents("1.234")).toBe(parseReaisToCents("1.234", "USD"));
+    expect(parseReaisToCents("1,234")).toBe(123400);
     expect(parseReaisToCents("249,90")).toBe(24990);
     expect(parseReaisToCents("1,234.56")).toBe(123456);
-    expect(MOEDA_PADRAO).toBe("BRL");
+    expect(MOEDA_PADRAO).toBe("USD");
   });
 
   it("sinal repetido é sempre milhar, em qualquer moeda", () => {
@@ -142,8 +143,8 @@ describe("parseReaisToCents — o separador vem da MOEDA da organização (#3331
 
   it("moeda que o Intl recusa cai na régua do padrão, sem lançar", () => {
     expect(() => parseReaisToCents("1.300", "BR")).not.toThrow();
-    expect(parseReaisToCents("1.300", "BR")).toBe(130000);
-    expect(parseReaisToCents("1.300", "")).toBe(130000);
+    expect(parseReaisToCents("1,300", "BR")).toBe(130000);
+    expect(parseReaisToCents("1,300", "")).toBe(130000);
   });
 });
 
@@ -263,8 +264,8 @@ describe("MOEDAS_SERVIDAS — a lista que a tela oferece", () => {
     expect(simboloDaMoeda("EUR")).toBe("€");
   });
 
-  it("e o padrão de quem não escolheu segue sendo o real", () => {
-    expect(MOEDA_PADRAO).toBe("BRL");
+  it("e o padrão de quem não escolheu é o dólar", () => {
+    expect(MOEDA_PADRAO).toBe("USD");
   });
 
   /**

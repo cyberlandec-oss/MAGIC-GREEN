@@ -12,7 +12,7 @@
  * provado contra Postgres em `tests/invariants/espera-de-saldo.test.ts`.
  */
 import type pg from "pg";
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 
 import { normalizarErro } from "@/lib/agent-engine/edge/llm/run-model-call";
 import {
@@ -28,6 +28,9 @@ import {
   provedorSemSaldo,
 } from "@/lib/agent-engine/queue/espera-de-saldo";
 import type { JobRow } from "@/lib/agent-engine/queue/queue";
+
+// Textos em português e relógio de São Paulo: a fixture não declara idioma nem fuso.
+vi.mock("@/lib/padroes-do-produto", () => import("@/tests/helpers/mercado-brasil"));
 
 const ANTHROPIC =
   "Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits.";

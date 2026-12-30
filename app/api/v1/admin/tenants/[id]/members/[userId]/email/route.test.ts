@@ -19,6 +19,9 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { NextRequest } from "next/server";
 
+// Textos em português e relógio de São Paulo: a fixture não declara idioma nem fuso.
+vi.mock("@/lib/padroes-do-produto", () => import("@/tests/helpers/mercado-brasil"));
+
 // A guarda de escrita NÃO é mockada: o teste substitui só o que ela consulta
 // (a sessão, a linha de `platform_admins` e a dívida de MFA), e assim trocar
 // `requirePlatformAdminEscrita` por outra guarda reprova aqui.

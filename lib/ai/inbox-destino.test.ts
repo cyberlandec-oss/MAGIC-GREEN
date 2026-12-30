@@ -4,6 +4,9 @@ import { KIND_LABEL } from "./agent-inbox-copy";
 import { POLITICAS_DE_AVISO, REFERENCIAS_DE_AVISO, resolverDestinosDosAvisos } from "./inbox-destino";
 import { DICIONARIO } from "@/lib/i18n/dicionario";
 import { logger } from "@/lib/logger";
+
+// Textos em português e relógio de São Paulo: a fixture não declara idioma nem fuso.
+vi.mock("@/lib/padroes-do-produto", () => import("@/tests/helpers/mercado-brasil"));
 vi.mock("@/lib/logger", () => ({ logger: { warn: vi.fn() } }));
 const ORG = "00000000-0000-4000-8000-000000000001";
 const ID = "00000000-0000-4000-8000-000000000002";

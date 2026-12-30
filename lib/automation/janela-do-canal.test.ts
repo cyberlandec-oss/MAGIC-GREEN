@@ -18,6 +18,9 @@ import { describe, it, expect, vi } from "vitest";
 import { knobsDoCanal, adiarAteAJanelaAbrir } from "@/lib/automation/janela-do-canal";
 import { PACING_DEFAULTS } from "@/lib/agent-engine/pacing/defaults";
 
+// Textos em português e relógio de São Paulo: a fixture não declara idioma nem fuso.
+vi.mock("@/lib/padroes-do-produto", () => import("@/tests/helpers/mercado-brasil"));
+
 /** Duplo do client: devolve `linha` (ou `erro`) para o `.maybeSingle()` da consulta. */
 function admin(resposta: { data: unknown; error: { message: string } | null }) {
   const chain = {

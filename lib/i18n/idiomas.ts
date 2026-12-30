@@ -45,6 +45,8 @@
  * alcançar quem entra depois e nunca abriu o próprio perfil.
  */
 
+import { PADROES_DO_PRODUTO } from "@/lib/padroes-do-produto";
+
 import { IDIOMAS_VISIVEIS, type IdiomaVisivel } from "./registro";
 
 /**
@@ -63,7 +65,7 @@ export const IDIOMAS: readonly Idioma[] = IDIOMAS_VISIVEIS.map((idioma) => idiom
 export const IDIOMA_DO_CODIGO: Idioma = "pt-BR";
 
 /** O idioma de quem não disse qual quer: visitante, empresa nova, perfil vazio. */
-export const IDIOMA_PADRAO: Idioma = "es";
+export const IDIOMA_PADRAO: Idioma = PADROES_DO_PRODUTO.idioma;
 
 /**
  * O que veio do perfil é um idioma que sabemos servir?

@@ -61,6 +61,9 @@ import { join } from "node:path";
 import type { ReactElement, ReactNode } from "react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
+// Textos em português e relógio de São Paulo: a fixture não declara idioma nem fuso.
+vi.mock("@/lib/padroes-do-produto", () => import("@/tests/helpers/mercado-brasil"));
+
 const enviados = vi.hoisted(() => [] as Array<{ subject: string; html: string; text: string }>);
 const banco = vi.hoisted(() => ({ org: {} as Record<string, unknown> }));
 vi.mock("@sentry/nextjs", () => ({ captureMessage: vi.fn() }));

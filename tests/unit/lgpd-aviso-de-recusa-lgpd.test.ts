@@ -6,11 +6,14 @@
  * art. 19 que o doc 154 achou citado errado), e NÃO promete prazo: o prazo de um mês e a
  * prorrogação são do RGPD (art. 12.º), e a decisão os deixou fora do Brasil.
  */
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 
 import type { MarcaDeSaida } from "@/lib/branding/saida";
 import { montarAvisoDeRecusaLgpd } from "@/lib/lgpd/aviso-de-recusa-lgpd";
 import { MotivoObrigatorio } from "@/lib/lgpd/avisos-do-artigo-12";
+
+// Textos em português e relógio de São Paulo: a fixture não declara idioma nem fuso.
+vi.mock("@/lib/padroes-do-produto", () => import("@/tests/helpers/mercado-brasil"));
 
 const MARCA: MarcaDeSaida = {
   nome: "Silva & Filhos",

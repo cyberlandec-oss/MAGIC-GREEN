@@ -24,6 +24,9 @@ import { midiaDerivavelPendente } from "@/lib/agent-engine/edge/crm/midia-deriva
 import { traduzir } from "@/lib/i18n/dicionario";
 import { DETALHE_CREDENCIAL_AUSENTE } from "@/lib/event-log/erro-de-configuracao";
 
+// Textos em português e relógio de São Paulo: a fixture não declara idioma nem fuso.
+vi.mock("@/lib/padroes-do-produto", () => import("@/tests/helpers/mercado-brasil"));
+
 type Linha = Record<string, unknown>;
 
 const estado = {

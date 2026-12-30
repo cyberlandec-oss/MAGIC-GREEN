@@ -8,7 +8,7 @@
  * Medido: `grep -ciE "appointment|agendamento|calendar" get-lead-context.ts` → 0.
  * CONTROLE POSITIVO na mesma sonda, arquivo irmão: `mcp/tools/agendamento.ts` → 45.
  */
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 
 import {
   MAXIMO_DE_COMPROMISSOS_NO_BLOCO,
@@ -16,6 +16,9 @@ import {
   renderCompromissos,
 } from "@/lib/agent-engine/agent/compromissos-do-contato";
 import { ritualBlocks } from "@/lib/agent-engine/agent/inbound-turn";
+
+// Textos em português e relógio de São Paulo: a fixture não declara idioma nem fuso.
+vi.mock("@/lib/padroes-do-produto", () => import("@/tests/helpers/mercado-brasil"));
 
 const ORG = "org-1";
 const CONTATO = "contato-1";

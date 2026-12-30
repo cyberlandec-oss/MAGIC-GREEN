@@ -87,13 +87,17 @@ describe("a lista de frases do servidor é a do script", () => {
 });
 
 describe("o HTML da janela", () => {
-  it("sem idioma, é o português do Brasil de antes, e o script não recebe tradução", () => {
-    const html = janela();
+  it("em pt-BR é o texto de antes, e o script não recebe tradução", () => {
+    const html = janela("pt-BR");
     expect(html).toContain('<html lang="pt-BR"');
     expect(html).toContain('placeholder="Digite sua mensagem"');
     expect(html).toContain("Ao enviar a primeira mensagem, você concorda com o tratamento");
     expect(configDoHtml(html)).toMatchObject({ idioma: "pt-BR", textos: {} });
-    expect(janela("pt-BR")).toBe(html);
+  });
+
+  it("sem idioma, sai no padrão do produto: espanhol", () => {
+    expect(janela()).toBe(janela("es"));
+    expect(janela()).toContain('<html lang="es"');
   });
 
   it("numa organização em pt-PT, fala português europeu", () => {
@@ -193,7 +197,7 @@ describe("o script mostra as frases traduzidas", () => {
   });
 
   it("pt-BR: o mesmo caminho segue com o texto de antes", async () => {
-    await abrir();
+    await abrir("pt-BR");
     aceitar("Aceitar e continuar");
     const rotulos = Array.from(document.querySelectorAll("form.coleta label")).map((l) => l.textContent);
     expect(rotulos[0]).toBe("Seu nome (obrigatório)");

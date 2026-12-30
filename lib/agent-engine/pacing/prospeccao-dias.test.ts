@@ -11,7 +11,7 @@
  * - fora do dia, o adiamento cai na próxima abertura DE DIA PERMITIDO;
  * - array vazio nunca trava o `nextWindowOpen` num laço sem fim.
  */
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 
 import { PACING_DEFAULTS, type PacingKnobs } from './defaults';
 import {
@@ -21,6 +21,9 @@ import {
   proximaAberturaDaProspeccao,
 } from './engine';
 import { parseDiasDaProspeccao } from './store';
+
+// Textos em português e relógio de São Paulo: a fixture não declara idioma nem fuso.
+vi.mock('@/lib/padroes-do-produto', () => import('@/tests/helpers/mercado-brasil'));
 
 /** 2026-10-10 é sábado, 11 é domingo, 12 é segunda — todos às 10h de São Paulo. */
 const SAB_10H = new Date('2026-10-10T10:00:00-03:00');

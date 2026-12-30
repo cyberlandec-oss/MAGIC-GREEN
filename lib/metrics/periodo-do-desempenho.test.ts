@@ -33,7 +33,7 @@ describe("janela civil do Desempenho", () => {
   it.each([null, "São Paulo"])("usa a mesma reserva da série (%s)", (configurado) => {
     const dias = { de: "2026-09-01", ate: "2026-09-01" };
     expect(janelaDoDesempenho(dias, fusoUtilizavel(configurado))).toEqual(
-      janelaDoDesempenho(dias, "America/Sao_Paulo"),
+      janelaDoDesempenho(dias, "America/Guayaquil"),
     );
   });
 

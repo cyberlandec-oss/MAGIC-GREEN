@@ -1,9 +1,12 @@
 // lib/propostas/documento/montar-dados.test.ts
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 
 import { LINHA_EM_BRANCO, montarDadosDoDocumento } from "./montar-dados";
 import { dadosDoNegocio } from "./negocio-do-documento";
 import { substituirVariaveis } from "./variaveis";
+
+// Textos em português e relógio de São Paulo: a fixture não declara idioma nem fuso.
+vi.mock("@/lib/padroes-do-produto", () => import("@/tests/helpers/mercado-brasil"));
 
 describe("montarDadosDoDocumento", () => {
   it("espalha o briefing_json no resultado", () => {

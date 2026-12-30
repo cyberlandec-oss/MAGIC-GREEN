@@ -21,6 +21,9 @@ import {
 } from "@/lib/prospecting/rodape-de-saida";
 import { enviarComSaidaConfiguravel } from "@/lib/prospecting/saida-configuravel";
 
+// Textos em português e relógio de São Paulo: a fixture não declara idioma nem fuso.
+vi.mock("@/lib/padroes-do-produto", () => import("@/tests/helpers/mercado-brasil"));
+
 vi.mock("@/lib/audit", () => ({ audit: vi.fn() }));
 // O `store.ts` (o SALVAR e o `validateConfig`) puxa estes módulos; os dublês são
 // os mesmos do teste de ativação (`prospeccao-arquivar-campanha.test.ts`), que já

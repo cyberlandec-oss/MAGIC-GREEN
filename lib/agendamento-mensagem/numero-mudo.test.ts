@@ -20,7 +20,7 @@
  * reinício da sessão travada (#5660) também usa. Aqui se testa a DECISÃO deste
  * consumidor sobre ela.
  */
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 
 import {
   avaliarSaudeDoNumero,
@@ -35,6 +35,9 @@ import {
   PROVIDERS_DE_MENSAGEM,
 } from "@/lib/channels/capabilities";
 import type { EnvioNoSinal } from "@/lib/channels/sinal-do-envio-sem-ack";
+
+// Textos em português e relógio de São Paulo: a fixture não declara idioma nem fuso.
+vi.mock("@/lib/padroes-do-produto", () => import("@/tests/helpers/mercado-brasil"));
 
 const AGORA = new Date("2026-11-27T12:00:00.000Z");
 

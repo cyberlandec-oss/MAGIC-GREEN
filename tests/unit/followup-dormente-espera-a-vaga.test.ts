@@ -52,6 +52,9 @@ import { descreveEvento } from "@/lib/followup/eventos-legiveis";
 import type { FlowGraph } from "@/lib/followup/graph-schema";
 import type { EnrollmentRow } from "@/lib/followup/node-handlers";
 
+// Textos em português e relógio de São Paulo: a fixture não declara idioma nem fuso.
+vi.mock("@/lib/padroes-do-produto", () => import("@/tests/helpers/mercado-brasil"));
+
 const AGORA = new Date("2026-10-20T16:37:00.000Z");
 const DIA_MS = 24 * 60 * 60 * 1000;
 /** Os status que ocupam a vaga — é o `where status in (...)` do índice do banco. */

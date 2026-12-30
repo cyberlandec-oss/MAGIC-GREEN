@@ -28,7 +28,7 @@ import { readFileSync } from "node:fs";
 import { join } from "node:path";
 
 import ts from "typescript";
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 
 import type { MarcaDeSaida } from "@/lib/branding/saida";
 import { idiomaDoEmail } from "@/lib/email/idioma-do-email";
@@ -38,6 +38,9 @@ import type { Idioma } from "@/lib/i18n/idiomas";
 import { MODELOS_DE_ACESSO, assuntoDoModelo, montarTemplateDeAcesso } from "./acesso-gotrue";
 import { buildBudgetAlarmEmail } from "./ai-budget-alarm";
 import { buildInviteEmail } from "./invite";
+
+// Textos em português e relógio de São Paulo: a fixture não declara idioma nem fuso.
+vi.mock("@/lib/padroes-do-produto", () => import("@/tests/helpers/mercado-brasil"));
 
 const MARCA: MarcaDeSaida = {
   nome: "Acme",

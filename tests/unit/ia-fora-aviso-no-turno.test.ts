@@ -35,6 +35,9 @@
  */
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
+// Textos em português e relógio de São Paulo: a fixture não declara idioma nem fuso.
+vi.mock("@/lib/padroes-do-produto", () => import("@/tests/helpers/mercado-brasil"));
+
 // Precisa existir ANTES de qualquer import: `lib/env.ts` lê o processo no
 // carregamento do módulo, e é ele que entrega a chave de cifragem ao AES.
 vi.hoisted(() => {

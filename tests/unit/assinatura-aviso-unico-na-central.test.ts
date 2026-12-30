@@ -33,6 +33,9 @@ import { sincronizarAvisoDaAssinatura } from "@/lib/ai/credenciais/aviso-da-assi
 
 import { FakeSupabase } from "./helpers/fake-ai-credentials";
 
+// Textos em português e relógio de São Paulo: a fixture não declara idioma nem fuso.
+vi.mock("@/lib/padroes-do-produto", () => import("@/tests/helpers/mercado-brasil"));
+
 vi.mock("@/lib/logger", () => ({
   logger: { warn: vi.fn(), info: vi.fn(), error: vi.fn(), debug: vi.fn() },
 }));

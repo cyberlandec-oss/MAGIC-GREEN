@@ -18,6 +18,9 @@ import { evaluateBeforeSend, type GateContext } from "@/lib/agent-engine/guardra
 import { PACING_DEFAULTS } from "@/lib/agent-engine/pacing/defaults";
 import { SPINNING_DEFAULTS } from "@/lib/agent-engine/spinning/defaults";
 
+// Textos em português e relógio de São Paulo: a fixture não declara idioma nem fuso.
+vi.mock("@/lib/padroes-do-produto", () => import("@/tests/helpers/mercado-brasil"));
+
 /** Um horário fora da janela de envio em America/Sao_Paulo (UTC-3). */
 const NOITE = new Date("2026-10-04T01:57:58Z");
 /** Meio-dia em São Paulo, dentro da janela. */

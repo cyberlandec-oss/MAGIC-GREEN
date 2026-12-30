@@ -3,6 +3,9 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 import type { HandlerCtx } from "@/lib/api/handlers/types";
 import { ApiError } from "@/lib/api/types";
 
+// Textos em português e relógio de São Paulo: a fixture não declara idioma nem fuso.
+vi.mock("@/lib/padroes-do-produto", () => import("@/tests/helpers/mercado-brasil"));
+
 // A transferência é o EFEITO observável: mockada aqui, e SEMPRE a mesma que a
 // automação chama — se este teste passasse com outra implementação, seria papel
 // no lugar do defeito (#2155).

@@ -3,6 +3,9 @@ import { beforeEach, expect, it, vi } from "vitest";
 
 import { GET } from "./route";
 
+// Textos em português e relógio de São Paulo: a fixture não declara idioma nem fuso.
+vi.mock("@/lib/padroes-do-produto", () => import("@/tests/helpers/mercado-brasil"));
+
 const { readSettings, rpc, quem } = vi.hoisted(() => ({
   quem: { via: "session", papelDaSessao: "manager" } as { via: string; papelDaSessao?: string },
   readSettings: vi.fn(),

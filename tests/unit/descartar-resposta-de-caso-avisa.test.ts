@@ -29,6 +29,9 @@ import type { Pool } from "pg";
 import type { JobRow } from "@/lib/agent-engine/queue/queue";
 import { StaleServiceBoundaryError } from "@/lib/atendimento/fronteira";
 
+// Textos em português e relógio de São Paulo: a fixture não declara idioma nem fuso.
+vi.mock("@/lib/padroes-do-produto", () => import("@/tests/helpers/mercado-brasil"));
+
 const mocks = vi.hoisted(() => ({ atividade: vi.fn(), nota: vi.fn() }));
 // A linha do tempo do NEGÓCIO tem o próprio teste; aqui ela é o espião de que o
 // descarte a chamou com o vocabulário certo, em vez de um INSERT simulado.

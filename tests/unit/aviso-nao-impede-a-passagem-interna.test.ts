@@ -21,6 +21,9 @@
  */
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
+// Textos em português e relógio de São Paulo: a fixture não declara idioma nem fuso.
+vi.mock("@/lib/padroes-do-produto", () => import("@/tests/helpers/mercado-brasil"));
+
 const CONV = "44444444-4444-4444-8444-444444444444";
 const ORG = "22222222-2222-4222-8222-222222222222";
 const CONTACT = "66666666-6666-4666-8666-666666666666";

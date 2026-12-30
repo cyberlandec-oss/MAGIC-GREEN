@@ -32,6 +32,9 @@ import {
   type MotivoDoResumo,
 } from "./avisos-da-queda";
 
+// Textos em português e relógio de São Paulo: a fixture não declara idioma nem fuso.
+vi.mock("@/lib/padroes-do-produto", () => import("@/tests/helpers/mercado-brasil"));
+
 const ORG = "11111111-1111-4111-8111-111111111111";
 const OUTRA_ORG = "99999999-9999-4999-8999-999999999999";
 const CANAL = "22222222-2222-4222-8222-222222222222";

@@ -105,8 +105,8 @@ describe("2451 · quem pula o passo do funil não fica com o agente mudo", () =>
       `),
     );
     expect(estado).toBe(
-      "Carrinho abandonado/-, Aguardando pagamento/negotiating, Pago/won, " +
-        "Em separação/-, Enviado/-, Entregue/-, Pós-venda/-, Cancelado/lost",
+      "Carrito abandonado/-, Esperando el pago/negotiating, Pagado/won, " +
+        "En preparación/-, Enviado/-, Entregado/-, Posventa/-, Cancelado/lost",
     );
 
     // A régua que a tela do agente lê (`coberturaDoFunil`): com 'negotiating'

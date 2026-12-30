@@ -1,10 +1,13 @@
 import { readFileSync } from "node:fs";
 
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 
 import { CORPO_DO_GO_LIVE, TITULO_DO_GO_LIVE, textoDoGoLive } from "../../health/circuit";
 import { PACING_DEFAULTS } from "../../pacing/defaults";
 import { INTERVALO_ENTRE_RETIDOS_MS, espacarRetidos } from "./session-watchdog";
+
+// Textos em português e relógio de São Paulo: a fixture não declara idioma nem fuso.
+vi.mock("@/lib/padroes-do-produto", () => import("@/tests/helpers/mercado-brasil"));
 
 const iso = (d: Date[]): string[] => d.map((x) => x.toISOString());
 

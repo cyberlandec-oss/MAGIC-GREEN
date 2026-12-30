@@ -1,4 +1,4 @@
-import { test } from 'vitest';
+import { test, vi } from 'vitest';
 import type { SupabaseClient } from '@supabase/supabase-js';
 import type { EventRow } from '@/lib/event-log/dispatcher';
 import type { CanalDoAviso, ConfigDoAviso, PacingDoAviso, TransporteDoAviso } from './aviso-ao-suporte';
@@ -9,6 +9,9 @@ import {
   corpoComResultadoHandoff, EVENTO_AVISO_HANDOFF, MARCA_ENVIO_HANDOFF,
   MARCA_EPISODIO_HANDOFF,
 } from './aviso-de-handoff';
+
+// Textos em português e relógio de São Paulo: a fixture não declara idioma nem fuso.
+vi.mock('@/lib/padroes-do-produto', () => import('@/tests/helpers/mercado-brasil'));
 
 const ORG = '10000000-0000-4000-8000-000000000001';
 const CONV = '20000000-0000-4000-8000-000000000002';

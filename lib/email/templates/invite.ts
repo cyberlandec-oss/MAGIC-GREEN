@@ -25,6 +25,7 @@ import { rotuloDoPapel } from "@/lib/auth/types";
 import { NEUTROS_DE_SAIDA, type MarcaDeSaida } from "@/lib/branding/saida";
 import { traduzir } from "@/lib/i18n/dicionario";
 import { IDIOMA_PADRAO, type Idioma } from "@/lib/i18n/idiomas";
+import { FUSO_PADRAO } from "@/lib/tempo/fusos";
 
 import { botaoDeEmail, estruturaDeEmail } from "./estrutura";
 import { preencher } from "./texto";
@@ -51,7 +52,7 @@ export function buildInviteEmail(opts: InviteEmailOptions): {
     preencher(traduzir(texto, idioma), valores);
 
   const expiresStr = opts.expiresAt.toLocaleString(idioma, {
-    timeZone: "America/Guayaquil",
+    timeZone: FUSO_PADRAO,
   });
   const marca = opts.marca.nome;
   const subject = t("{convidador} convidou você para a {organizacao} no {marca}", {

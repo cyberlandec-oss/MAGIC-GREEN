@@ -12,32 +12,35 @@
  * no padrão. O Whisper não recebe a tag regional (`es-AR`), e sim o código
  * ISO-639-1 (`es`): a variante é da TELA (data, número), não do modelo. Por
  * isso a decisão é pela subtag primária, e o registro continua sendo o
- * porteiro — `de-DE` cai em `pt` como qualquer outra leitura de locale.
+ * porteiro — `de-DE` cai na reserva como qualquer outra leitura de locale.
  *
  * Pura de propósito: quem lê o banco é o worker (`index.ts`). Aqui entra
  * string (ou nada) e sai um dos códigos que o agente de voz atende hoje.
  */
-import { normalizarIdioma } from "@/lib/i18n/idiomas";
+import { parseAcceptLanguage } from "@/lib/i18n/idiomas";
+import { PADROES_DO_PRODUTO } from "@/lib/padroes-do-produto";
 
 /** Os idiomas que o produto serve na voz — e que o Whisper recebe por extenso. */
 const CODIGOS_DO_WHISPER: ReadonlySet<string> = new Set(["pt", "es", "en", "fr"]);
 
 /** Reserva: o padrão do produto, o mesmo de `normalizarIdioma(null)`. */
-const IDIOMA_DE_RESERVA = "pt";
+const IDIOMA_DE_RESERVA: string = PADROES_DO_PRODUTO.idioma;
 
 /**
  * `organizations.locale` → o código que o Whisper espera (`language`).
  *
  * `pt-BR`/`pt-PT`/`pt` → `"pt"`; `es-AR`/`es-419`/`es` → `"es"`;
  * `en-US`/`en` → `"en"`; `fr-CA`/`fr` → `"fr"`; nulo, vazio ou desconhecido
- * (`de-DE`) → `"pt"`.
+ * (`de-DE`) → a reserva.
  */
 export function idiomaDaTranscricao(locale: string | null | undefined): string {
   // `-` e `_` são as duas formas de escrever a mesma tag (`es_AR` aparece em
   // integração que monta a string à mão); a primária é o que o modelo entende.
   const primaria = (locale ?? "").trim().toLowerCase().split(/[-_]/)[0] ?? "";
-  // O registro decide o que é servido: `es` continua `es`, `pt` vira `pt-BR`
-  // (o código do produto) e o que ele não conhece já sai daqui como `pt-BR`.
-  const servido = normalizarIdioma(primaria).toLowerCase().split("-")[0] ?? "";
+  // O registro decide o que é servido, pela subtag: `es` continua `es`, `pt` vira
+  // `pt-BR` (o código do produto) e o que ele não conhece volta nulo.
+  // `normalizarIdioma("pt")` não serve aqui: `pt` não é código servido, e ele
+  // devolveria o padrão, que é espanhol, para uma empresa em português.
+  const servido = parseAcceptLanguage(primaria)?.toLowerCase().split("-")[0] ?? "";
   return CODIGOS_DO_WHISPER.has(servido) ? servido : IDIOMA_DE_RESERVA;
 }

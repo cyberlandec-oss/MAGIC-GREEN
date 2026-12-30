@@ -6,6 +6,9 @@ import { verifyCadenciaLink } from "./token";
 import { processarCadencias } from "./worker";
 import type { Passo } from "./tipos";
 
+// Textos em português e relógio de São Paulo: a fixture não declara idioma nem fuso.
+vi.mock("@/lib/padroes-do-produto", () => import("@/tests/helpers/mercado-brasil"));
+
 const mocks = vi.hoisted(() => ({ modulo: vi.fn(), empresa: vi.fn(), enviar: vi.fn(), atividade: vi.fn() }));
 vi.mock("@/lib/instalacao/modulos", () => ({ moduloLigado: mocks.modulo }));
 vi.mock("./modulo", () => ({ cadenciasLigadas: mocks.empresa }));

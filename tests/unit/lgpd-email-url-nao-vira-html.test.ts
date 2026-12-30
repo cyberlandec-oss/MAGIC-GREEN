@@ -2,6 +2,9 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 import { perfilDoPais } from "@/lib/legal/perfil-do-pais";
 import type { MarcaDeSaida } from "@/lib/branding/saida";
 
+// Textos em português e relógio de São Paulo: a fixture não declara idioma nem fuso.
+vi.mock("@/lib/padroes-do-produto", () => import("@/tests/helpers/mercado-brasil"));
+
 const enviados = vi.hoisted(() => [] as Array<{ html: string; text: string }>);
 vi.mock("@/lib/email/roteador", () => ({
   sendEmail: async (mensagem: { html: string; text: string }) => {

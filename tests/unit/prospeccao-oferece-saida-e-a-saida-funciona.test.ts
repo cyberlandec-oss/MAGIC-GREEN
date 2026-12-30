@@ -50,8 +50,8 @@ describe("a abordagem fria oferece uma saída", () => {
     expect(rodapeDeSaida("en-US")).toContain("STOP");
     // Idioma desconhecido cai no padrão do produto, COM rodapé. Ficar sem é o
     // defeito que este módulo conserta.
-    expect(rodapeDeSaida("de-DE")).toContain("PARAR");
-    expect(rodapeDeSaida(null)).toContain("PARAR");
+    expect(rodapeDeSaida("de-DE")).toContain("BAJA");
+    expect(rodapeDeSaida(null)).toContain("BAJA");
   });
 });
 

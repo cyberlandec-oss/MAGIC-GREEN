@@ -33,6 +33,9 @@ import { performHumanHandoff } from "@/lib/agent-engine/agent/human-handoff";
 import { montarBriefingDaPassagem } from "@/lib/escalacao/briefing-da-passagem";
 import { avisarLeadDoCrm } from "@/lib/ai/handoff/aviso-ao-lead";
 
+// Textos em português e relógio de São Paulo: a fixture não declara idioma nem fuso.
+vi.mock("@/lib/padroes-do-produto", () => import("@/tests/helpers/mercado-brasil"));
+
 // ── O motor do CRM. Ele fala supabase-js, então o dublê é outro — e é por isso
 //    que os dois motores precisam estar no MESMO arquivo: o defeito que esta
 //    entrega fecha é justamente eles terem divergido sem ninguém medir.

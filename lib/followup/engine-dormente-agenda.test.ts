@@ -25,6 +25,9 @@ import { avancarEnrollmentAtivo, type AdminClient, type TickDeps } from "./engin
 import type { FlowGraph } from "./graph-schema";
 import type { EnrollmentEventRef, EnrollmentRow } from "./node-handlers";
 
+// Textos em português e relógio de São Paulo: a fixture não declara idioma nem fuso.
+vi.mock("@/lib/padroes-do-produto", () => import("@/tests/helpers/mercado-brasil"));
+
 const NOW = new Date("2026-10-10T18:01:00.000Z");
 const DISPARO = "2026-10-10T18:00:01.959Z";
 

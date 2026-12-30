@@ -22,6 +22,7 @@
  * API, que aceita qualquer cliente e não passa pela tela — e defende a lista de
  * si mesma, se alguém acrescentar um código errado aqui.
  */
+import { PADROES_DO_PRODUTO } from "@/lib/padroes-do-produto";
 
 /**
  * Fusos oferecidos, agrupados pelo que este público usa.
@@ -124,7 +125,7 @@ export const FUSOS_DO_ONBOARDING: { id: string; cidade: string }[] = [
  * linha em `channel_knobs`). Coincidem hoje; unificar os dois faria uma
  * decisão de anti-ban mudar o relógio do agente.
  */
-export const FUSO_PADRAO = "America/Guayaquil";
+export const FUSO_PADRAO: string = PADROES_DO_PRODUTO.fuso;
 
 /**
  * O runtime consegue usar este fuso?

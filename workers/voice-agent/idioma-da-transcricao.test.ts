@@ -42,8 +42,8 @@ import { AudioSocketCallBridge, type AudioSocketCallContext } from "./audioSocke
 import { idiomaDaTranscricao } from "./idioma-da-transcricao";
 
 describe("idiomaDaTranscricao: locale da organização → código do Whisper", () => {
-  it("nulo cai no reserva: pt", () => {
-    expect(idiomaDaTranscricao(null)).toBe("pt");
+  it("nulo cai na reserva: es", () => {
+    expect(idiomaDaTranscricao(null)).toBe("es");
   });
 
   it("pt-BR vira pt (o modelo não recebe a tag regional)", () => {
@@ -62,12 +62,12 @@ describe("idiomaDaTranscricao: locale da organização → código do Whisper", 
     expect(idiomaDaTranscricao("fr-CA")).toBe("fr");
   });
 
-  it("idioma desconhecido (de-DE) cai no reserva: pt", () => {
-    expect(idiomaDaTranscricao("de-DE")).toBe("pt");
+  it("idioma desconhecido (de-DE) cai na reserva: es", () => {
+    expect(idiomaDaTranscricao("de-DE")).toBe("es");
   });
 
-  it("string vazia cai no reserva: pt", () => {
-    expect(idiomaDaTranscricao("")).toBe("pt");
+  it("string vazia cai na reserva: es", () => {
+    expect(idiomaDaTranscricao("")).toBe("es");
   });
 });
 
@@ -128,13 +128,13 @@ describe("a ponte manda o idioma da organização no payload da sessão", () => 
     expect(transcription).toEqual({ model: "whisper-1", language: "es" });
   });
 
-  it("contexto SEM o campo (como os testes antigos montam): language pt", async () => {
+  it("contexto SEM o campo (como os testes antigos montam): language es", async () => {
     const transcription = await transcriptionDaSessao();
-    expect(transcription).toEqual({ model: "whisper-1", language: "pt" });
+    expect(transcription).toEqual({ model: "whisper-1", language: "es" });
   });
 
-  it("locale nulo no banco: language pt", async () => {
+  it("locale nulo no banco: language es", async () => {
     const transcription = await transcriptionDaSessao(null);
-    expect(transcription).toEqual({ model: "whisper-1", language: "pt" });
+    expect(transcription).toEqual({ model: "whisper-1", language: "es" });
   });
 });

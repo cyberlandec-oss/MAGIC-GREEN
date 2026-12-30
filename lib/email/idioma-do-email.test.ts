@@ -27,10 +27,10 @@ describe("(b) precedência: destinatário vence organização, organização ven
     expect(idiomaDoEmail({ destinatario: "", organizacao: "  ", instalacao: "es" })).toBe("es");
   });
 
-  it("sem nenhuma das três, cai em pt-BR", () => {
-    expect(idiomaDoEmail()).toBe("pt-BR");
-    expect(idiomaDoEmail({})).toBe("pt-BR");
-    expect(idiomaDoEmail({ destinatario: null, organizacao: null, instalacao: null })).toBe("pt-BR");
+  it("sem nenhuma das três, cai em es", () => {
+    expect(idiomaDoEmail()).toBe("es");
+    expect(idiomaDoEmail({})).toBe("es");
+    expect(idiomaDoEmail({ destinatario: null, organizacao: null, instalacao: null })).toBe("es");
   });
 
   it("a tag inteira casa primeiro, e a regional sem idioma próprio casa pelo primário", () => {
@@ -45,11 +45,11 @@ describe("(b) precedência: destinatário vence organização, organização ven
   });
 });
 
-describe("(c) locale desconhecido ou lixo não quebra — e sai pt-BR", () => {
+describe("(c) locale desconhecido ou lixo não quebra — e sai no padrão", () => {
   it("um locale que o produto não serve cai no padrão, sem lançar", () => {
     for (const lixo of ["xx-YY", "klingon", "de-DE", "es_ES", "??", "  "]) {
       expect(() => idiomaDoEmail({ destinatario: lixo }), `lançou com ${lixo}`).not.toThrow();
-      expect(idiomaDoEmail({ destinatario: lixo }), `não caiu no padrão com ${lixo}`).toBe("pt-BR");
+      expect(idiomaDoEmail({ destinatario: lixo }), `não caiu no padrão com ${lixo}`).toBe("es");
     }
   });
 
@@ -59,7 +59,7 @@ describe("(c) locale desconhecido ou lixo não quebra — e sai pt-BR", () => {
     const tortos = [42, {}, [], true] as unknown as string[];
     for (const torto of tortos) {
       expect(() => idiomaDoEmail({ destinatario: torto })).not.toThrow();
-      expect(idiomaDoEmail({ destinatario: torto })).toBe("pt-BR");
+      expect(idiomaDoEmail({ destinatario: torto })).toBe("es");
     }
   });
 
@@ -86,13 +86,13 @@ describe("APP_LOCALE da instalação", () => {
     expect(idiomaDaInstalacao()).toBe("es");
   });
 
-  it("ausente ou inválido cai em pt-BR — env não derruba o envio", () => {
+  it("ausente ou inválido cai em es — env não derruba o envio", () => {
     vi.stubEnv("APP_LOCALE", "");
-    expect(idiomaDaInstalacao()).toBe("pt-BR");
+    expect(idiomaDaInstalacao()).toBe("es");
     vi.stubEnv("APP_LOCALE", "2");
-    expect(idiomaDaInstalacao()).toBe("pt-BR");
+    expect(idiomaDaInstalacao()).toBe("es");
     vi.stubEnv("APP_LOCALE", "de");
-    expect(idiomaDaInstalacao()).toBe("pt-BR");
+    expect(idiomaDaInstalacao()).toBe("es");
   });
 
   it("`fr` é servido: a instalação em francês manda e-mail em francês", () => {

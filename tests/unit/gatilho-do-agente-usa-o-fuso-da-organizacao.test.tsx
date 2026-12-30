@@ -6,7 +6,7 @@
  * na Cidade do México configurava 08:00–20:00 e o agente passava a atender no
  * horário de São Paulo, sem nada na tela que mostrasse a diferença.
  *
- * Agora nasce no fuso da organização, e só cai em São Paulo quando ela não tem
+ * Agora nasce no fuso da organização, e só cai no padrão do produto quando ela não tem
  * um (`organizationTimezone` ausente).
  */
 import { fireEvent, render, screen } from "@testing-library/react";
@@ -47,6 +47,6 @@ describe("gatilho do agente: fuso do horário de funcionamento", () => {
 
   it("sem fuso da organização, cai em São Paulo", () => {
     const emitido = ligarHorario(undefined);
-    expect(emitido.filters.business_hours?.timezone).toBe("America/Sao_Paulo");
+    expect(emitido.filters.business_hours?.timezone).toBe("America/Guayaquil");
   });
 });

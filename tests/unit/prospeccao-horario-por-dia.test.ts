@@ -20,7 +20,7 @@
  *
  * 2026-10-10 é sábado, 11 domingo e 12 segunda, em America/Sao_Paulo.
  */
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 
 import { PACING_DEFAULTS, type PacingKnobs } from "@/lib/agent-engine/pacing/defaults";
 import {
@@ -37,6 +37,9 @@ import {
   janelaDaCampanhaSchema,
   proximaAberturaDaJanelaDaCampanha,
 } from "@/lib/prospecting/janela-da-campanha";
+
+// Textos em português e relógio de São Paulo: a fixture não declara idioma nem fuso.
+vi.mock("@/lib/padroes-do-produto", () => import("@/tests/helpers/mercado-brasil"));
 
 const TZ = PACING_DEFAULTS.timezone;
 const SAB_09H = new Date("2026-10-10T09:00:00-03:00");

@@ -157,9 +157,9 @@ describe("a resposta do Google vira endereço aproximado", () => {
     expect(idiomaDaConsulta("es")).toBe("es");
     expect(idiomaDaConsulta("es-MX")).toBe("es");
     expect(idiomaDaConsulta("pt-BR")).toBe("pt-BR");
-    expect(idiomaDaConsulta(null)).toBe("pt-BR");
+    expect(idiomaDaConsulta(null)).toBe("es");
     // Um idioma que o produto não serve cai no padrão, como na tela.
-    expect(idiomaDaConsulta("xx-YY")).toBe("pt-BR");
+    expect(idiomaDaConsulta("xx-YY")).toBe("es");
   });
 });
 

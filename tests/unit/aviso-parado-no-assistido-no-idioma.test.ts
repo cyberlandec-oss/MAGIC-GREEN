@@ -61,8 +61,8 @@ describe("aviso de automação parada no assistido", () => {
     expect(texto()).not.toMatch(PORTUGUES);
   });
 
-  it("organização em português (ou sem idioma): o texto de antes", async () => {
-    await avisarAcoesParadas(admin(null), { ...entrada, ruleName: "Proposta enviada", tipos: ["send_email"] });
+  it("organização em português: o texto de antes", async () => {
+    await avisarAcoesParadas(admin("pt-BR"), { ...entrada, ruleName: "Proposta enviada", tipos: ["send_email"] });
     expect(inseridos[0]!.title).toBe("Automação esperando aprovação para falar com o cliente");
     expect(inseridos[0]!.body).toBe(
       'Uma ação da IA no modo assistido disparou a automação "Proposta enviada", e o que fala com o cliente ficou parado (e-mail). O resto da automação já rodou. Dispare se quiser que a mensagem saia; marque como resolvido para descartar.',

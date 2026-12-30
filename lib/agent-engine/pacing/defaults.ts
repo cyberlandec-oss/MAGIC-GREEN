@@ -10,6 +10,8 @@
  * a cadeia de envio lê por query direta e injeta em `decidePacing` (`crmDailyLimit`).
  */
 
+import { PADROES_DO_PRODUTO } from '@/lib/padroes-do-produto';
+
 /** Degrau de warm-up: a partir de `minAgeDays` de idade do número vale `cap` envios/dia; `cap: null` = formado (sem cap de warm-up — resta só o limite do CRM). */
 export interface WarmupStep {
   minAgeDays: number;
@@ -255,7 +257,7 @@ export const PACING_DEFAULTS: PacingKnobs = {
   // forma de knob — as invariantes comparam o objeto inteiro.
   horarioPorDia: null,
 
-  timezone: 'America/Guayaquil',
+  timezone: PADROES_DO_PRODUTO.fuso,
   // Desligado: o teto do dia mede todo disparo (abordagem + follow-up de quem já
   // foi abordado), como sempre mediu. Ligar é decisão do dono do canal, um por um.
   tetoSoAbordagem: false,

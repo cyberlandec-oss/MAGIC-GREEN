@@ -23,6 +23,9 @@ import { join } from "node:path";
 
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
+// Textos em português e relógio de São Paulo: a fixture não declara idioma nem fuso.
+vi.mock("@/lib/padroes-do-produto", () => import("@/tests/helpers/mercado-brasil"));
+
 let credencialDaOrg = "sk_chave-da-organizacao";
 
 vi.mock("@/lib/webhooks/secrets", () => ({

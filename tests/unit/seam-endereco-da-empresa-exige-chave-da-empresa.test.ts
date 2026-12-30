@@ -21,6 +21,9 @@
  */
 import { describe, expect, it, vi } from "vitest";
 
+// Textos em português e relógio de São Paulo: a fixture não declara idioma nem fuso.
+vi.mock("@/lib/padroes-do-produto", () => import("@/tests/helpers/mercado-brasil"));
+
 // A decifragem não é o assunto: uma linha de credencial devolvida pelo banco
 // vira esta chave. O que está sob teste é o que o seam faz com a ORIGEM dela.
 vi.mock("@/lib/crypto/aes_gcm", () => ({

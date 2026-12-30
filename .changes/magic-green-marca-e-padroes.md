@@ -6,7 +6,7 @@ titulo: El producto pasa a llamarse Magic Green y nace en español, en dólares 
 
 Una instalación nueva muestra la marca Magic Green, abre en español y crea cada
 empresa en dólares y con la zona horaria de Guayaquil. Quien se registra en
-portugués sigue naciendo con el real y la hora de São Paulo. Las empresas que ya
+portugués sigue naciendo con el real y la hora de São Paulo. El embudo inicial también nace en el idioma de la empresa. Las empresas que ya
 existen conservan su idioma, su moneda y su zona horaria. Si la instalación ya tiene
 marca propia, nada cambia en ella.
 

@@ -17,6 +17,9 @@
  */
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
+// Textos em português e relógio de São Paulo: a fixture não declara idioma nem fuso.
+vi.mock("@/lib/padroes-do-produto", () => import("@/tests/helpers/mercado-brasil"));
+
 const deps = vi.hoisted(() => ({
   auth: vi.fn(),
   pool: vi.fn(),

@@ -1,6 +1,9 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import type { PushPayload } from "./push_payload";
 
+// Textos em português e relógio de São Paulo: a fixture não declara idioma nem fuso.
+vi.mock("@/lib/padroes-do-produto", () => import("@/tests/helpers/mercado-brasil"));
+
 // `state.vapidPronto` é mutável de propósito: os testes de grupo abaixo
 // precisam de VAPID "pronto" (senão o handler nem chega na ramificação), e o
 // teste original precisa dele "ausente" — um só `vi.mock` por módulo por
